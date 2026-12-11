@@ -10,7 +10,7 @@ export const feedbackAudioMap = {
     "ttsText": "Great intuition! Let us see why.",
     "hash": "e9abd57eeb",
     "file": "/assets/audio/feedback/correct/correct_wonder.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_union_answer": {
     "id": "correct_union_answer",
@@ -21,7 +21,7 @@ export const feedbackAudioMap = {
     "ttsText": "Correct! Great union reasoning!",
     "hash": "53b4cc752e",
     "file": "/assets/audio/feedback/correct/correct_union_answer.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_boss_hit": {
     "id": "correct_boss_hit",
@@ -32,7 +32,7 @@ export const feedbackAudioMap = {
     "ttsText": "Boss hit! Awesome union mastery!",
     "hash": "f41e125d8b",
     "file": "/assets/audio/feedback/correct/correct_boss_hit.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_reflect_recap": {
     "id": "correct_reflect_recap",
@@ -43,7 +43,7 @@ export const feedbackAudioMap = {
     "ttsText": "Correct! Great recall on union of sets!",
     "hash": "f0a8ce10be",
     "file": "/assets/audio/feedback/correct/correct_reflect_recap.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_1a_complete": {
     "id": "correct_sim_1a_complete",
@@ -54,7 +54,7 @@ export const feedbackAudioMap = {
     "ttsText": "Complete! A equals the set 2, 3, 5, 7 — all prime numbers less than 10 collected!",
     "hash": "8277476827",
     "file": "/assets/audio/feedback/correct/correct_sim_1a_complete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_1b_merged": {
     "id": "correct_sim_1b_merged",
@@ -65,7 +65,7 @@ export const feedbackAudioMap = {
     "ttsText": "Notice how shared members appear only once in A union B!",
     "hash": "5fdc7b44d9",
     "file": "/assets/audio/feedback/correct/correct_sim_1b_merged.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_1c_all_done": {
     "id": "correct_sim_1c_all_done",
@@ -76,7 +76,7 @@ export const feedbackAudioMap = {
     "ttsText": "All 3 Venn layouts mastered! Every region inside Circle A or Circle B belongs to A union B!",
     "hash": "38a3986afe",
     "file": "/assets/audio/feedback/correct/correct_sim_1c_all_done.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_2a_complete": {
     "id": "correct_sim_2a_complete",
@@ -87,7 +87,7 @@ export const feedbackAudioMap = {
     "ttsText": "Perfect sort! A union B equals the set 2, 3, 4, 6, 8, 9, 10 (all numbers in A, B, or both).",
     "hash": "5d82b50476",
     "file": "/assets/audio/feedback/correct/correct_sim_2a_complete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_2b_complete": {
     "id": "correct_sim_2b_complete",
@@ -98,7 +98,7 @@ export const feedbackAudioMap = {
     "ttsText": "Discovery unlocked! Subtracting the overlap avoids double-counting!",
     "hash": "aee073608d",
     "file": "/assets/audio/feedback/correct/correct_sim_2b_complete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_2c_complete": {
     "id": "correct_sim_2c_complete",
@@ -109,7 +109,7 @@ export const feedbackAudioMap = {
     "ttsText": "All 3 union laws verified: Commutative (P union Q equals Q union P), Idempotent (P union P equals P), and Identity (P union the empty set equals P)!",
     "hash": "60ad3f5629",
     "file": "/assets/audio/feedback/correct/correct_sim_2c_complete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_3a_complete": {
     "id": "correct_sim_3a_complete",
@@ -120,7 +120,7 @@ export const feedbackAudioMap = {
     "ttsText": "Exact roster! A union B equals the set A, H, M, S, T — all elements inside Circle A or Circle B, with X and Z left outside!",
     "hash": "971df147b3",
     "file": "/assets/audio/feedback/correct/correct_sim_3a_complete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_3b_complete": {
     "id": "correct_sim_3b_complete",
@@ -131,7 +131,7 @@ export const feedbackAudioMap = {
     "ttsText": "Spot on! Since A and B are disjoint, Set B equals the set 8, 10.",
     "hash": "6bdfdb4824",
     "file": "/assets/audio/feedback/correct/correct_sim_3b_complete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "correct_sim_3c_complete": {
     "id": "correct_sim_3c_complete",
@@ -142,7 +142,7 @@ export const feedbackAudioMap = {
     "ttsText": "Master planner! Ben and Mia appear in both groups, so A union B has 6 unique students—everyone fits inside the 7-seat lab!",
     "hash": "ffc6551d67",
     "file": "/assets/audio/feedback/correct/correct_sim_3c_complete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_wonder": {
     "id": "incorrect_wonder",
@@ -153,7 +153,7 @@ export const feedbackAudioMap = {
     "ttsText": "Interesting guess! Think about how overlapping lists work.",
     "hash": "311d31a115",
     "file": "/assets/audio/feedback/incorrect/incorrect_wonder.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_union_answer": {
     "id": "incorrect_union_answer",
@@ -164,7 +164,7 @@ export const feedbackAudioMap = {
     "ttsText": "Not quite! Check the explanation and keep going!",
     "hash": "3770cf74b6",
     "file": "/assets/audio/feedback/incorrect/incorrect_union_answer.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_practice_timeout": {
     "id": "incorrect_practice_timeout",
@@ -175,7 +175,7 @@ export const feedbackAudioMap = {
     "ttsText": "Time's up! Review the explanation carefully.",
     "hash": "331bd3592d",
     "file": "/assets/audio/feedback/incorrect/incorrect_practice_timeout.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_reflect_recap": {
     "id": "incorrect_reflect_recap",
@@ -186,7 +186,7 @@ export const feedbackAudioMap = {
     "ttsText": "Not quite — review the key takeaways on the left and try another choice!",
     "hash": "adfaa29ee2",
     "file": "/assets/audio/feedback/incorrect/incorrect_reflect_recap.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_1a_dup_2": {
     "id": "incorrect_sim_1a_dup_2",
@@ -197,7 +197,7 @@ export const feedbackAudioMap = {
     "ttsText": "2 is already in Set A! Sets never list duplicate elements.",
     "hash": "85e648918a",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_1a_dup_2.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_1a_reject_1": {
     "id": "incorrect_sim_1a_reject_1",
@@ -208,7 +208,7 @@ export const feedbackAudioMap = {
     "ttsText": "1 is not in A — 1 has only one factor, so 1 is not prime.",
     "hash": "ebb1bd5369",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_1a_reject_1.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_1a_reject_4": {
     "id": "incorrect_sim_1a_reject_4",
@@ -219,7 +219,7 @@ export const feedbackAudioMap = {
     "ttsText": "4 is not in A — 4 has more than two factors.",
     "hash": "9182c86802",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_1a_reject_4.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_1a_reject_9": {
     "id": "incorrect_sim_1a_reject_9",
@@ -230,7 +230,7 @@ export const feedbackAudioMap = {
     "ttsText": "9 is not in A — 9 has more than two factors.",
     "hash": "649d5eabbf",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_1a_reject_9.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_1c_outside": {
     "id": "incorrect_sim_1c_outside",
@@ -241,7 +241,7 @@ export const feedbackAudioMap = {
     "ttsText": "Not quite — elements in the Outside box are in neither A nor B, so unselect Outside!",
     "hash": "b22fba7e40",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_1c_outside.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_1c_missing": {
     "id": "incorrect_sim_1c_missing",
@@ -252,7 +252,7 @@ export const feedbackAudioMap = {
     "ttsText": "Almost! Make sure you shade EVERY region inside Circle A, Circle B, or both.",
     "hash": "1088a3f755",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_1c_missing.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_incomplete": {
     "id": "incorrect_sim_2a_incomplete",
@@ -263,7 +263,7 @@ export const feedbackAudioMap = {
     "ttsText": "Place all 10 numbers into a Venn region (or Outside) before checking!",
     "hash": "32c6c597d5",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_incomplete.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_01": {
     "id": "incorrect_sim_2a_misplaced_01",
@@ -274,7 +274,7 @@ export const feedbackAudioMap = {
     "ttsText": "1 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "2da8c26a23",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_01.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_02": {
     "id": "incorrect_sim_2a_misplaced_02",
@@ -285,7 +285,7 @@ export const feedbackAudioMap = {
     "ttsText": "2 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "2ffb848ef2",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_02.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_03": {
     "id": "incorrect_sim_2a_misplaced_03",
@@ -296,7 +296,7 @@ export const feedbackAudioMap = {
     "ttsText": "3 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "7d638961c8",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_03.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_04": {
     "id": "incorrect_sim_2a_misplaced_04",
@@ -307,7 +307,7 @@ export const feedbackAudioMap = {
     "ttsText": "4 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "a9a39a2252",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_04.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_05": {
     "id": "incorrect_sim_2a_misplaced_05",
@@ -318,7 +318,7 @@ export const feedbackAudioMap = {
     "ttsText": "5 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "98ac7af44f",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_05.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_06": {
     "id": "incorrect_sim_2a_misplaced_06",
@@ -329,7 +329,7 @@ export const feedbackAudioMap = {
     "ttsText": "6 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "33881dba38",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_06.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_07": {
     "id": "incorrect_sim_2a_misplaced_07",
@@ -340,7 +340,7 @@ export const feedbackAudioMap = {
     "ttsText": "7 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "8d96728aa3",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_07.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_08": {
     "id": "incorrect_sim_2a_misplaced_08",
@@ -351,7 +351,7 @@ export const feedbackAudioMap = {
     "ttsText": "8 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "0a83c2679c",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_08.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_09": {
     "id": "incorrect_sim_2a_misplaced_09",
@@ -362,7 +362,7 @@ export const feedbackAudioMap = {
     "ttsText": "9 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "2ea93759f2",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_09.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2a_misplaced_10": {
     "id": "incorrect_sim_2a_misplaced_10",
@@ -373,7 +373,7 @@ export const feedbackAudioMap = {
     "ttsText": "10 number(s) are in the wrong zone (highlighted red). Ask: even, multiple of 3, both, or neither?",
     "hash": "d3ec3b38c3",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2a_misplaced_10.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2b_experiment": {
     "id": "incorrect_sim_2b_experiment",
@@ -384,7 +384,7 @@ export const feedbackAudioMap = {
     "ttsText": "Toggle at least one student in the Overlap above first to observe how the meters change!",
     "hash": "e7a4fc773c",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2b_experiment.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2c_comm": {
     "id": "incorrect_sim_2c_comm",
@@ -395,7 +395,7 @@ export const feedbackAudioMap = {
     "ttsText": "Look at both trays for Commutative: the set 2, 4, 6 vs the set 2, 4, 6. Do they contain the exact same elements?",
     "hash": "156ecfd47d",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2c_comm.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "incorrect_sim_2c_idemp": {
     "id": "incorrect_sim_2c_idemp",
@@ -406,7 +406,18 @@ export const feedbackAudioMap = {
     "ttsText": "Look at both trays for Idempotent: the set 2, 4 vs the set 2, 4. Do they contain the exact same elements?",
     "hash": "2659517f3b",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2c_idemp.mp3",
-    "status": "generated"
+    "status": "cached"
+  },
+  "incorrect_sim_2c_ident": {
+    "id": "incorrect_sim_2c_ident",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station2Discovery",
+    "text": "Look at both trays for Identity (Ø): {2, 4} vs {2, 4}. Do they contain the exact same elements?",
+    "ttsText": "Look at both trays for Identity (the empty set): the set 2, 4 vs the set 2, 4. Do they contain the exact same elements?",
+    "hash": "520b4f7d78",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_2c_ident.mp3",
+    "status": "cached"
   },
   "incorrect_sim_3a_extra_x": {
     "id": "incorrect_sim_3a_extra_x",
@@ -417,7 +428,106 @@ export const feedbackAudioMap = {
     "ttsText": "Careful! X sit(s) in the outer Universe box outside both circles, so remove them from A union B.",
     "hash": "2ab7f1da9f",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_3a_extra_x.mp3",
-    "status": "generated"
+    "status": "cached"
+  },
+  "incorrect_sim_3b_disjoint": {
+    "id": "incorrect_sim_3b_disjoint",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "Watch the constraint: A and B are DISJOINT, so B cannot share any elements from A = {2, 4, 6}!",
+    "ttsText": "Watch the constraint: A and B are DISJOINT, so B cannot share any elements from A equals the set 2, 4, 6!",
+    "hash": "671769a6cd",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3b_disjoint.mp3",
+    "status": "cached"
+  },
+  "incorrect_sim_3b_outside": {
+    "id": "incorrect_sim_3b_outside",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "12 is not inside A ∪ B = {2, 4, 6, 8, 10}, so 12 cannot belong to Set B.",
+    "ttsText": "12 is not inside A union B equals the set 2, 4, 6, 8, 10, so 12 cannot belong to Set B.",
+    "hash": "fee39b869a",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3b_outside.mp3",
+    "status": "cached"
+  },
+  "incorrect_sim_3b_missing": {
+    "id": "incorrect_sim_3b_missing",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "Check which elements in A ∪ B = {2, 4, 6, 8, 10} are NOT already inside A = {2, 4, 6}.",
+    "ttsText": "Check which elements in A union B equals the set 2, 4, 6, 8, 10 are NOT already inside A equals the set 2, 4, 6.",
+    "hash": "a6b08fbc0c",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3b_missing.mp3",
+    "status": "cached"
+  },
+  "incorrect_sim_3c_kai": {
+    "id": "incorrect_sim_3c_kai",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "Kai is in neither Group A nor Group B—remove Kai from your roster.",
+    "ttsText": "Kai is in neither Group A nor Group B—remove Kai from your roster.",
+    "hash": "c1b25cca86",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_kai.mp3",
+    "status": "cached"
+  },
+  "incorrect_sim_3c_roster": {
+    "id": "incorrect_sim_3c_roster",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "Step 1 check: make sure A ∪ B includes every student from Group A and Group B.",
+    "ttsText": "Step 1 check: make sure A union B includes every student from Group A and Group B.",
+    "hash": "1d087bab14",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_roster.mp3",
+    "status": "cached"
+  },
+  "incorrect_sim_3c_double": {
+    "id": "incorrect_sim_3c_double",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "Careful! 8 counts Ben and Mia twice. Count how many unique names are in your A ∪ B roster!",
+    "ttsText": "Careful! 8 counts Ben and Mia twice. Count how many unique names are in your A union B roster!",
+    "hash": "967486ae2b",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_double.mp3",
+    "status": "cached"
+  },
+  "incorrect_sim_3c_count": {
+    "id": "incorrect_sim_3c_count",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "Step 2 check: enter the exact count of unique students in A ∪ B.",
+    "ttsText": "Step 2 check: enter the exact count of unique students in A union B.",
+    "hash": "0a1c0ff682",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_count.mp3",
+    "status": "cached"
+  },
+  "incorrect_sim_3c_limit": {
+    "id": "incorrect_sim_3c_limit",
+    "category": "incorrect",
+    "subFolder": "incorrect",
+    "sourceComponent": "Station3Challenge",
+    "text": "Step 3 check: compare 6 unique students against the 7-seat limit.",
+    "ttsText": "Step 3 check: compare 6 unique students against the 7-seat limit.",
+    "hash": "1c7d866953",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_limit.mp3",
+    "status": "cached"
+  },
+  "partial_sim_1a_2": {
+    "id": "partial_sim_1a_2",
+    "category": "partial",
+    "subFolder": "partial",
+    "sourceComponent": "Station1Explorer",
+    "text": "2 ∈ A — 2 is prime and less than 10!",
+    "ttsText": "2 is in A — 2 is prime and less than 10!",
+    "hash": "26e850dac9",
+    "file": "/assets/audio/feedback/partial/partial_sim_1a_2.mp3",
+    "status": "cached"
   },
   "partial_sim_1a_3": {
     "id": "partial_sim_1a_3",
@@ -428,7 +538,7 @@ export const feedbackAudioMap = {
     "ttsText": "3 is in A — 3 is prime and less than 10!",
     "hash": "3ae16fba52",
     "file": "/assets/audio/feedback/partial/partial_sim_1a_3.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_1a_5": {
     "id": "partial_sim_1a_5",
@@ -439,7 +549,7 @@ export const feedbackAudioMap = {
     "ttsText": "5 is in A — 5 is prime and less than 10!",
     "hash": "ea8ac6d736",
     "file": "/assets/audio/feedback/partial/partial_sim_1a_5.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_1a_7": {
     "id": "partial_sim_1a_7",
@@ -450,7 +560,7 @@ export const feedbackAudioMap = {
     "ttsText": "7 is in A — 7 is prime and less than 10!",
     "hash": "e41899975d",
     "file": "/assets/audio/feedback/partial/partial_sim_1a_7.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_1c_overlapping": {
     "id": "partial_sim_1c_overlapping",
@@ -461,7 +571,7 @@ export const feedbackAudioMap = {
     "ttsText": "Spot on for overlapping! Try the remaining layout tabs.",
     "hash": "584d0931f4",
     "file": "/assets/audio/feedback/partial/partial_sim_1c_overlapping.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_1c_disjoint": {
     "id": "partial_sim_1c_disjoint",
@@ -472,7 +582,7 @@ export const feedbackAudioMap = {
     "ttsText": "Spot on for disjoint! Try the remaining layout tabs.",
     "hash": "f5c6688076",
     "file": "/assets/audio/feedback/partial/partial_sim_1c_disjoint.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_1c_subset": {
     "id": "partial_sim_1c_subset",
@@ -483,7 +593,7 @@ export const feedbackAudioMap = {
     "ttsText": "Spot on for subset! Try the remaining layout tabs.",
     "hash": "4ea6d1d520",
     "file": "/assets/audio/feedback/partial/partial_sim_1c_subset.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_2c_1_of_3": {
     "id": "partial_sim_2c_1_of_3",
@@ -494,7 +604,7 @@ export const feedbackAudioMap = {
     "ttsText": "1 of 3 union laws verified! Test the remaining rules.",
     "hash": "f000aa5935",
     "file": "/assets/audio/feedback/partial/partial_sim_2c_1_of_3.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_2c_2_of_3": {
     "id": "partial_sim_2c_2_of_3",
@@ -505,7 +615,7 @@ export const feedbackAudioMap = {
     "ttsText": "2 of 3 union laws verified! One more to go.",
     "hash": "6aace397ad",
     "file": "/assets/audio/feedback/partial/partial_sim_2c_2_of_3.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "partial_sim_3c_roster_done": {
     "id": "partial_sim_3c_roster_done",
@@ -516,7 +626,7 @@ export const feedbackAudioMap = {
     "ttsText": "Step 1 roster is right! Now complete Step 2 unique count and Step 3 capacity decision.",
     "hash": "97eee83547",
     "file": "/assets/audio/feedback/partial/partial_sim_3c_roster_done.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "explanation_wonder_1": {
     "id": "explanation_wonder_1",
@@ -527,7 +637,7 @@ export const feedbackAudioMap = {
     "ttsText": "Aha! If 7 students are on BOTH lists, counting them once gives 18 + 14 - 7 equals 25 unique students!",
     "hash": "b3d2274292",
     "file": "/assets/audio/feedback/explanations/explanation_wonder_1.mp3",
-    "status": "generated"
+    "status": "cached"
   },
   "explanation_wonder_2": {
     "id": "explanation_wonder_2",
@@ -538,7 +648,194 @@ export const feedbackAudioMap = {
     "ttsText": "Right! Those 6 tracks were already in both playlists, so merging removes duplicates.",
     "hash": "fc82ee172a",
     "file": "/assets/audio/feedback/explanations/explanation_wonder_2.mp3",
-    "status": "generated"
+    "status": "cached"
+  },
+  "explanation_wonder_3": {
+    "id": "explanation_wonder_3",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "WonderPhase",
+    "text": "Exactly! Combining all items from either list (or both) keeps the student completely safe.",
+    "ttsText": "Exactly! Combining all items from either list (or both) keeps the student completely safe.",
+    "hash": "948166051b",
+    "file": "/assets/audio/feedback/explanations/explanation_wonder_3.mp3",
+    "status": "cached"
+  },
+  "explanation_wonder_4": {
+    "id": "explanation_wonder_4",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "WonderPhase",
+    "text": "Spot on! When two sets have zero overlap, every item in both sets is already unique.",
+    "ttsText": "Spot on! When two sets have zero overlap, every item in both sets is already unique.",
+    "hash": "6ee22175f5",
+    "file": "/assets/audio/feedback/explanations/explanation_wonder_4.mp3",
+    "status": "cached"
+  },
+  "explanation_wonder_5": {
+    "id": "explanation_wonder_5",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "WonderPhase",
+    "text": "Yes! Merging a set with itself adds no new elements—it stays the exact same set.",
+    "ttsText": "Yes! Merging a set with itself adds no new elements—it stays the exact same set.",
+    "hash": "170bc68dea",
+    "file": "/assets/audio/feedback/explanations/explanation_wonder_5.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w1_well_defined": {
+    "id": "explanation_practice_w1_well_defined",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "Odd numbers between 2 and 10 are clearly defined: {3, 5, 7, 9}. Opinions like \"best\" or \"popular\" are not well-defined.",
+    "ttsText": "Odd numbers between 2 and 10 are clearly defined: the set 3, 5, 7, 9. Opinions like \"best\" or \"popular\" are not well-defined.",
+    "hash": "987e7c2f46",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w1_well_defined.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w1_maths_set": {
+    "id": "explanation_practice_w1_maths_set",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "Sets use curly braces { } and list each distinct element only once.",
+    "ttsText": "Sets use curly braces the empty set and list each distinct element only once.",
+    "hash": "7c55bcddbb",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w1_maths_set.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w1_empty_symbol": {
+    "id": "explanation_practice_w1_empty_symbol",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "Ø (or { }) represents the empty set. Note that {0} has 1 element (the number 0), so it is not empty.",
+    "ttsText": "the empty set (or the empty set) represents the empty set. Note that 0 has 1 element (the number 0), so it is not empty.",
+    "hash": "8266853af9",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w1_empty_symbol.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w7_math_team": {
+    "id": "explanation_practice_w7_math_team",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "A = {A, H, M, T} and B = {A, E, M, T}, so A ∪ B = {A, E, H, M, T}.",
+    "ttsText": "A equals the set A, H, M, T and B equals the set A, E, M, T, so A union B equals the set A, E, H, M, T.",
+    "hash": "cd7a4f8a06",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_math_team.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w7_star_arts": {
+    "id": "explanation_practice_w7_star_arts",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "A = {A, R, S, T} and B = {A, R, S, T}, so A ∪ B = {A, R, S, T}.",
+    "ttsText": "A equals the set A, R, S, T and B equals the set A, R, S, T, so A union B equals the set A, R, S, T.",
+    "hash": "aa3ec62b64",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_star_arts.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w7_code_node": {
+    "id": "explanation_practice_w7_code_node",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "A = {C, D, E, O} and B = {D, E, N, O}, so A ∪ B = {C, D, E, N, O}.",
+    "ttsText": "A equals the set C, D, E, O and B equals the set D, E, N, O, so A union B equals the set C, D, E, N, O.",
+    "hash": "44569e9be2",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_code_node.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w7_line_nine": {
+    "id": "explanation_practice_w7_line_nine",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "A = {E, I, L, N} and B = {E, I, N}, so A ∪ B = {E, I, L, N}.",
+    "ttsText": "A equals the set E, I, L, N and B equals the set E, I, N, so A union B equals the set E, I, L, N.",
+    "hash": "4096d59952",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_line_nine.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w7_plus_sums": {
+    "id": "explanation_practice_w7_plus_sums",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "A = {L, P, S, U} and B = {M, S, U}, so A ∪ B = {L, M, P, S, U}.",
+    "ttsText": "A equals the set L, P, S, U and B equals the set M, S, U, so A union B equals the set L, M, P, S, U.",
+    "hash": "0bc81893a5",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_plus_sums.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w10_factors_6": {
+    "id": "explanation_practice_w10_factors_6",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "X = {1, 2, 3, 6} and Y = {2, 4, 6}, so X ∪ Y = {1, 2, 3, 4, 6}, which has 5 elements—not 6!",
+    "ttsText": "X equals the set 1, 2, 3, 6 and Y equals the set 2, 4, 6, so X union Y equals the set 1, 2, 3, 4, 6, which has 5 elements—not 6!",
+    "hash": "06884d324c",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w10_factors_6.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w10_primes_evens": {
+    "id": "explanation_practice_w10_primes_evens",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "P = {2, 3, 5, 7} and E = {2, 4, 6, 8}. Combining them removes the shared 2: P ∪ E = {2, 3, 4, 5, 6, 7, 8} (7 elements).",
+    "ttsText": "P equals the set 2, 3, 5, 7 and E equals the set 2, 4, 6, 8. Combining them removes the shared 2: P union E equals the set 2, 3, 4, 5, 6, 7, 8 (7 elements).",
+    "hash": "4c3dab413b",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w10_primes_evens.mp3",
+    "status": "cached"
+  },
+  "explanation_practice_w10_mult_3_4": {
+    "id": "explanation_practice_w10_mult_3_4",
+    "category": "explanation",
+    "subFolder": "explanations",
+    "sourceComponent": "PracticePhase",
+    "text": "A = {3, 6, 9, 12} and B = {4, 8, 12}. Their union is {3, 4, 6, 8, 9, 12}.",
+    "ttsText": "A equals the set 3, 6, 9, 12 and B equals the set 4, 8, 12. Their union is the set 3, 4, 6, 8, 9, 12.",
+    "hash": "41cc018c0b",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w10_mult_3_4.mp3",
+    "status": "cached"
+  },
+  "encouragement_out_of_hearts": {
+    "id": "encouragement_out_of_hearts",
+    "category": "encouragement",
+    "subFolder": "encouragement",
+    "sourceComponent": "PracticePhase",
+    "text": "No worries! Review your union rules and try again to master this world!",
+    "ttsText": "No worries! Review your union rules and try again to master this world!",
+    "hash": "dad0158022",
+    "file": "/assets/audio/feedback/encouragement/encouragement_out_of_hearts.mp3",
+    "status": "cached"
+  },
+  "world_completed": {
+    "id": "world_completed",
+    "category": "completion",
+    "subFolder": "completion",
+    "sourceComponent": "PracticePhase",
+    "text": "World cleared! Next world unlocked!",
+    "ttsText": "World cleared! Next world unlocked!",
+    "hash": "f77f0a278f",
+    "file": "/assets/audio/feedback/completion/world_completed.mp3",
+    "status": "cached"
+  },
+  "excellent_work": {
+    "id": "excellent_work",
+    "category": "completion",
+    "subFolder": "completion",
+    "sourceComponent": "ReflectPhase",
+    "text": "Outstanding reflection! Lesson complete!",
+    "ttsText": "Outstanding reflection! Lesson complete!",
+    "hash": "182ad2d92b",
+    "file": "/assets/audio/feedback/completion/excellent_work.mp3",
+    "status": "cached"
   }
 };
 
@@ -728,10 +1025,60 @@ export const feedbackAudioByText = {
     "category": "incorrect",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_2c_idemp.mp3"
   },
+  "Look at both trays for Identity (Ø): {2, 4} vs {2, 4}. Do they contain the exact same elements?": {
+    "id": "incorrect_sim_2c_ident",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_2c_ident.mp3"
+  },
   "Careful! X sit(s) in the outer Universe box outside both circles, so remove them from A ∪ B.": {
     "id": "incorrect_sim_3a_extra_x",
     "category": "incorrect",
     "file": "/assets/audio/feedback/incorrect/incorrect_sim_3a_extra_x.mp3"
+  },
+  "Watch the constraint: A and B are DISJOINT, so B cannot share any elements from A = {2, 4, 6}!": {
+    "id": "incorrect_sim_3b_disjoint",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3b_disjoint.mp3"
+  },
+  "12 is not inside A ∪ B = {2, 4, 6, 8, 10}, so 12 cannot belong to Set B.": {
+    "id": "incorrect_sim_3b_outside",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3b_outside.mp3"
+  },
+  "Check which elements in A ∪ B = {2, 4, 6, 8, 10} are NOT already inside A = {2, 4, 6}.": {
+    "id": "incorrect_sim_3b_missing",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3b_missing.mp3"
+  },
+  "Kai is in neither Group A nor Group B—remove Kai from your roster.": {
+    "id": "incorrect_sim_3c_kai",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_kai.mp3"
+  },
+  "Step 1 check: make sure A ∪ B includes every student from Group A and Group B.": {
+    "id": "incorrect_sim_3c_roster",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_roster.mp3"
+  },
+  "Careful! 8 counts Ben and Mia twice. Count how many unique names are in your A ∪ B roster!": {
+    "id": "incorrect_sim_3c_double",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_double.mp3"
+  },
+  "Step 2 check: enter the exact count of unique students in A ∪ B.": {
+    "id": "incorrect_sim_3c_count",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_count.mp3"
+  },
+  "Step 3 check: compare 6 unique students against the 7-seat limit.": {
+    "id": "incorrect_sim_3c_limit",
+    "category": "incorrect",
+    "file": "/assets/audio/feedback/incorrect/incorrect_sim_3c_limit.mp3"
+  },
+  "2 ∈ A — 2 is prime and less than 10!": {
+    "id": "partial_sim_1a_2",
+    "category": "partial",
+    "file": "/assets/audio/feedback/partial/partial_sim_1a_2.mp3"
   },
   "3 ∈ A — 3 is prime and less than 10!": {
     "id": "partial_sim_1a_3",
@@ -787,6 +1134,91 @@ export const feedbackAudioByText = {
     "id": "explanation_wonder_2",
     "category": "explanation",
     "file": "/assets/audio/feedback/explanations/explanation_wonder_2.mp3"
+  },
+  "Exactly! Combining all items from either list (or both) keeps the student completely safe.": {
+    "id": "explanation_wonder_3",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_wonder_3.mp3"
+  },
+  "Spot on! When two sets have zero overlap, every item in both sets is already unique.": {
+    "id": "explanation_wonder_4",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_wonder_4.mp3"
+  },
+  "Yes! Merging a set with itself adds no new elements—it stays the exact same set.": {
+    "id": "explanation_wonder_5",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_wonder_5.mp3"
+  },
+  "Odd numbers between 2 and 10 are clearly defined: {3, 5, 7, 9}. Opinions like \"best\" or \"popular\" are not well-defined.": {
+    "id": "explanation_practice_w1_well_defined",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w1_well_defined.mp3"
+  },
+  "Sets use curly braces { } and list each distinct element only once.": {
+    "id": "explanation_practice_w1_maths_set",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w1_maths_set.mp3"
+  },
+  "Ø (or { }) represents the empty set. Note that {0} has 1 element (the number 0), so it is not empty.": {
+    "id": "explanation_practice_w1_empty_symbol",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w1_empty_symbol.mp3"
+  },
+  "A = {A, H, M, T} and B = {A, E, M, T}, so A ∪ B = {A, E, H, M, T}.": {
+    "id": "explanation_practice_w7_math_team",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_math_team.mp3"
+  },
+  "A = {A, R, S, T} and B = {A, R, S, T}, so A ∪ B = {A, R, S, T}.": {
+    "id": "explanation_practice_w7_star_arts",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_star_arts.mp3"
+  },
+  "A = {C, D, E, O} and B = {D, E, N, O}, so A ∪ B = {C, D, E, N, O}.": {
+    "id": "explanation_practice_w7_code_node",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_code_node.mp3"
+  },
+  "A = {E, I, L, N} and B = {E, I, N}, so A ∪ B = {E, I, L, N}.": {
+    "id": "explanation_practice_w7_line_nine",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_line_nine.mp3"
+  },
+  "A = {L, P, S, U} and B = {M, S, U}, so A ∪ B = {L, M, P, S, U}.": {
+    "id": "explanation_practice_w7_plus_sums",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w7_plus_sums.mp3"
+  },
+  "X = {1, 2, 3, 6} and Y = {2, 4, 6}, so X ∪ Y = {1, 2, 3, 4, 6}, which has 5 elements—not 6!": {
+    "id": "explanation_practice_w10_factors_6",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w10_factors_6.mp3"
+  },
+  "P = {2, 3, 5, 7} and E = {2, 4, 6, 8}. Combining them removes the shared 2: P ∪ E = {2, 3, 4, 5, 6, 7, 8} (7 elements).": {
+    "id": "explanation_practice_w10_primes_evens",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w10_primes_evens.mp3"
+  },
+  "A = {3, 6, 9, 12} and B = {4, 8, 12}. Their union is {3, 4, 6, 8, 9, 12}.": {
+    "id": "explanation_practice_w10_mult_3_4",
+    "category": "explanation",
+    "file": "/assets/audio/feedback/explanations/explanation_practice_w10_mult_3_4.mp3"
+  },
+  "No worries! Review your union rules and try again to master this world!": {
+    "id": "encouragement_out_of_hearts",
+    "category": "encouragement",
+    "file": "/assets/audio/feedback/encouragement/encouragement_out_of_hearts.mp3"
+  },
+  "World cleared! Next world unlocked!": {
+    "id": "world_completed",
+    "category": "completion",
+    "file": "/assets/audio/feedback/completion/world_completed.mp3"
+  },
+  "Outstanding reflection! Lesson complete!": {
+    "id": "excellent_work",
+    "category": "completion",
+    "file": "/assets/audio/feedback/completion/excellent_work.mp3"
   }
 };
 

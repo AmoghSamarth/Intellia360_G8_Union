@@ -113,14 +113,22 @@ async function synthesizeWithRetry(apiKey, ttsText, category) {
       const status = response.status;
       const errText = await response.text();
       if (status === 401 || status === 403) {
-        throw new Error(`Authentication failed (HTTP ${status}).`);
+        const isQuota = /quota_exceeded/i.test(errText);
+        const err = new Error(
+          isQuota
+            ? 'ElevenLabs character quota exceeded (0 credits remaining).'
+            : `Authentication failed (HTTP ${status}).`
+        );
+        err.isFatalAuthOrQuota = true;
+        err.isQuota = isQuota;
+        throw err;
       }
       if (attempt === MAX_RETRIES) {
         throw new Error(`HTTP ${status}: ${errText.slice(0, 180)}`);
       }
       await sleep(1000 * Math.pow(2, attempt));
     } catch (err) {
-      if (attempt === MAX_RETRIES || /Authentication failed/.test(err.message)) {
+      if (attempt === MAX_RETRIES || err.isFatalAuthOrQuota) {
         throw err;
       }
       await sleep(1000 * Math.pow(2, attempt));
@@ -186,6 +194,7 @@ async function main() {
   let generatedCount = 0;
   let skippedCount = 0;
   let reusedCount = 0;
+  let quotaStopped = false;
   const failed = [];
   const mappedEntries = [];
 
@@ -218,6 +227,11 @@ async function main() {
       continue;
     }
 
+    if (quotaStopped) {
+      failed.push({ id: item.id, category: item.category, reason: 'Skipped after quota_exceeded (text-only fallback)' });
+      continue;
+    }
+
     try {
       const mp3Buffer = await synthesizeWithRetry(apiKey, item.ttsText, item.category);
       fs.writeFileSync(diskPath, mp3Buffer);
@@ -228,9 +242,13 @@ async function main() {
     } catch (err) {
       console.error(`${progress} FAILED (${item.id}): ${err.message}`);
       failed.push({ id: item.id, category: item.category, reason: err.message });
+      if (err.isQuota) {
+        quotaStopped = true;
+        console.warn('Quota exhausted — remaining uncached messages will use visual text-only fallback.');
+      }
     }
 
-    if (i < FEEDBACK_INVENTORY.length - 1) {
+    if (!quotaStopped && i < FEEDBACK_INVENTORY.length - 1) {
       await sleep(MIN_DELAY_MS);
     }
   }
