@@ -3,49 +3,34 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
-  --bg-cosmic:
-    radial-gradient(circle at 15% 15%, rgba(167, 139, 250, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 85% 20%, rgba(244, 201, 93, 0.2) 0%, transparent 40%),
-    linear-gradient(160deg, #F5F1FF 0%, #EDE5FF 52%, #E5DAFF 100%);
-  --bg-cosmic-overlay: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 45%, rgba(221, 209, 255, 0.3) 100%);
+  color-scheme: dark;
+  /* Original cosmic purple gradient (#2d1b6b -> #1a0f4e -> #0d0a2e -> #080520) with +3% HSL lightness */
+  --bg-cosmic: radial-gradient(ellipse at 30% 20%, #321e77 0%, #1e115b 30%, #110d3b 65%, #0b072d 100%);
+  --bg-cosmic-overlay: linear-gradient(180deg, rgba(98, 38, 239, 0.07) 0%, transparent 50%, rgba(11, 7, 45, 0.38) 100%);
+  --color-primary: #8b5cf6;
+  --color-gold: #facc15;
+  --color-gold-hover: #fef08a;
+  --color-text-light: #ffffff;
+  --color-text-muted: #cbd5e1;
+  --color-text-subtle: #94a3b8;
 
-  --color-primary: #7953C7;
-  --color-primary-dark: #5F3BB0;
-  --color-secondary: #A78BFA;
-  --color-lavender: #DDD1FF;
-  --color-surface-soft: #EDE5FF;
-  --color-surface-card: rgba(255, 255, 255, 0.94);
-  --color-surface-tinted: #F7F4FF;
+  /* Original glassmorphism (#2e1e5a85, #1e143cb8) with +3% HSL lightness */
+  --glass-bg: rgba(52, 34, 101, 0.54);
+  --glass-bg-strong: rgba(36, 24, 71, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.52);
+  --glass-blur: blur(22px);
 
-  --color-gold: #F4C95D;
-  --color-gold-hover: #FBE08A;
-
-  --color-text-main: #30264A;
-  --color-text-secondary: #665B7D;
-  --color-text-on-dark: #FFFFFF;
-
-  --color-success: #4CAF82;
-  --color-success-deep: #21734E;
-  --color-error: #E87575;
-  --color-error-deep: #B53B3B;
-
-  --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-bg-strong: rgba(237, 229, 255, 0.9);
-  --glass-border: rgba(121, 83, 199, 0.22);
-  --glass-shadow: 0 18px 42px rgba(48, 38, 74, 0.1);
-  --glass-blur: blur(18px);
-
-  --color-wonder: #8B5CF6;
-  --color-story: #EA7A35;
-  --color-simulate: #0EA5E9;
-  --color-play: #369B6E;
-  --color-reflect: #6366F1;
+  --color-wonder: #c084fc;
+  --color-story: #fb923c;
+  --color-simulate: #38bdf8;
+  --color-play: #4ade80;
+  --color-reflect: #818cf8;
 
   --space-xs: clamp(6px, 0.8vw, 10px);
   --space-sm: clamp(10px, 1.4vw, 16px);
   --space-md: clamp(14px, 2vw, 22px);
-  --space-lg: clamp(18px, 2.5vw, 30px);
+  --space-lg: clamp(18px, 2.6vw, 32px);
 
   --fs-main-heading: clamp(26px, 2.8vw, 36px);
   --fs-section-heading: clamp(22px, 2.2vw, 28px);
@@ -57,7 +42,7 @@
   --fs-button-text: clamp(15px, 1.15vw, 17.5px);
   --fs-label-text: clamp(13.5px, 1vw, 15.5px);
 
-  font-family: Nunito, system-ui, -apple-system, sans-serif;
+  font-family: Nunito, Inter, system-ui, -apple-system, sans-serif;
 }
 
 *,
@@ -68,8 +53,8 @@
 
 html,
 body {
-  background: #F5F1FF;
-  color: var(--color-text-main);
+  background: #110632;
+  color: var(--color-text-light);
   margin: 0;
   padding: 0;
   min-height: 100%;
@@ -80,7 +65,7 @@ body {
   background: var(--bg-cosmic);
   min-height: 100dvh;
   width: 100%;
-  font-family: Nunito, system-ui, sans-serif;
+  font-family: Nunito, sans-serif;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -100,27 +85,25 @@ body {
 .text-main-heading {
   font-family: "Fredoka One", Nunito, sans-serif;
   font-size: var(--fs-main-heading);
-  color: var(--color-text-main);
+  color: var(--color-text-light);
   margin: 0;
   font-weight: 400;
-  letter-spacing: 0.01em;
   line-height: 1.18;
 }
 
 .text-section-heading {
   font-family: "Fredoka One", Nunito, sans-serif;
   font-size: var(--fs-section-heading);
-  color: var(--color-text-main);
+  color: var(--color-text-light);
   margin: 0;
   font-weight: 400;
-  letter-spacing: 0.01em;
   line-height: 1.22;
 }
 
 .text-card-heading {
   font-family: "Fredoka One", Nunito, sans-serif;
   font-size: var(--fs-card-heading);
-  color: var(--color-text-main);
+  color: var(--color-text-light);
   margin: 0;
   font-weight: 400;
   line-height: 1.3;
@@ -129,7 +112,7 @@ body {
 .text-question {
   font-family: "Fredoka One", Nunito, sans-serif;
   font-size: var(--fs-question-text);
-  color: var(--color-text-main);
+  color: var(--color-text-light);
   font-weight: 400;
   line-height: 1.42;
 }
@@ -137,7 +120,7 @@ body {
 .text-number {
   font-family: "Fredoka One", Nunito, sans-serif;
   font-size: var(--fs-important-numbers);
-  color: var(--color-primary-dark);
+  color: var(--color-gold);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
   line-height: 1.15;
@@ -145,133 +128,124 @@ body {
 
 .text-body {
   font-size: var(--fs-body-text);
-  color: var(--color-text-main);
+  color: var(--color-text-muted);
   font-weight: 700;
   line-height: 1.6;
 }
 
 .text-supporting {
   font-size: var(--fs-supporting-text);
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted);
   font-weight: 700;
   line-height: 1.5;
 }
 
 .text-label {
   font-size: var(--fs-label-text);
-  color: var(--color-text-secondary);
+  color: #e2e8f0;
   font-weight: 800;
   line-height: 1.35;
 }
 
-/* Phase Accent Bands */
 .phase-band {
-  width: 96px;
-  height: 6px;
+  width: 110px;
+  height: 7px;
   margin: 0 auto var(--space-sm) auto;
   border-radius: 9999px;
 }
 
-.phase-band--wonder { background-color: var(--color-wonder); }
-.phase-band--story { background-color: var(--color-story); }
-.phase-band--simulate { background-color: var(--color-simulate); }
-.phase-band--play { background-color: var(--color-play); }
-.phase-band--reflect { background-color: var(--color-reflect); }
+.phase-band--wonder { background-color: var(--color-wonder); box-shadow: 0 0 18px var(--color-wonder); }
+.phase-band--story { background-color: var(--color-story); box-shadow: 0 0 18px var(--color-story); }
+.phase-band--simulate { background-color: var(--color-simulate); box-shadow: 0 0 18px var(--color-simulate); }
+.phase-band--play { background-color: var(--color-play); box-shadow: 0 0 18px var(--color-play); }
+.phase-band--reflect { background-color: var(--color-reflect); box-shadow: 0 0 18px var(--color-reflect); }
 
-/* Reusable Surface Cards (in components layer so grid utilities can compose cleanly) */
 @layer components {
   .glass-card {
     background: var(--glass-bg);
-    border: 1.5px solid var(--glass-border);
+    border: 1px solid var(--glass-border);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     box-shadow: var(--glass-shadow);
     padding: var(--space-lg);
-    border-radius: clamp(20px, 2.5vw, 28px);
+    border-radius: clamp(18px, 2.5vw, 28px);
     display: flex;
     flex-direction: column;
   }
+
+  .surface-panel {
+    background: var(--glass-bg-strong);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+  }
+
+  .surface-lavender {
+    background: rgba(29, 15, 73, 0.88);
+    border: 1.5px solid rgba(192, 132, 252, 0.35);
+    border-radius: 20px;
+  }
 }
 
-.surface-panel {
-  background: var(--color-surface-tinted);
-  border: 1.5px solid rgba(121, 83, 199, 0.18);
-  border-radius: 20px;
-}
-
-.surface-lavender {
-  background: var(--color-surface-soft);
-  border: 1.5px solid var(--color-lavender);
-  border-radius: 20px;
-}
-
-/* Primary & Secondary Action Buttons */
 .btn-gold {
-  color: #30264A;
+  color: #110632;
   font-family: "Fredoka One", Nunito, sans-serif;
   font-weight: 400;
   font-size: var(--fs-button-text);
   cursor: pointer;
-  background: linear-gradient(135deg, #FBE08A 0%, #F4C95D 55%, #E7B33D 100%);
-  border: 1.5px solid #D9A226;
-  border-radius: 9999px;
+  background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #eab308 100%);
+  border: none;
+  border-radius: 50px;
   min-height: 44px;
-  padding: 10px 26px;
+  padding: 10px 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-  box-shadow: 0 6px 18px rgba(217, 162, 38, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 8px 28px rgba(250, 204, 21, 0.36);
 }
 
 .btn-gold:hover:not(:disabled) {
-  filter: brightness(1.03);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(217, 162, 38, 0.36);
+  filter: brightness(1.06);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(250, 204, 21, 0.5);
 }
 
 .btn-gold:active:not(:disabled) {
-  transform: translateY(0) scale(0.99);
+  transform: translateY(0) scale(1);
 }
 
 .btn-gold:focus-visible,
 .btn-secondary:focus-visible,
 button:focus-visible {
-  outline: 3px solid #7953C7;
+  outline: 2.5px solid #facc15;
   outline-offset: 2px;
 }
 
 .btn-secondary {
-  color: #30264A;
+  color: #ffffff;
   font-family: "Fredoka One", Nunito, sans-serif;
   font-weight: 400;
   font-size: var(--fs-button-text);
   cursor: pointer;
-  background: #FFFFFF;
-  border: 1.5px solid #CBB9F8;
-  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50px;
   min-height: 44px;
   padding: 10px 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-  box-shadow: 0 4px 12px rgba(48, 38, 74, 0.06);
+  transition: all 0.2s ease;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #F5F1FF;
-  border-color: #7953C7;
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-2px);
 }
 
-.btn-secondary:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-/* Soft Decorative Math Symbols */
 .floating-bg-container {
   pointer-events: none;
   z-index: 0;
@@ -281,43 +255,43 @@ button:focus-visible {
 }
 
 .floating-bg-item {
-  color: rgba(121, 83, 199, 0.075);
+  color: rgba(255, 255, 255, 0.065);
   user-select: none;
   font-family: "Fredoka One", monospace;
   font-weight: 700;
-  animation: 24s ease-in-out infinite floatSlow;
+  animation: 22s ease-in-out infinite floatSlow;
   position: absolute;
 }
 
-/* Custom Sleek Scrollbar */
+/* Custom sleek scrollbar */
 .cosmic-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 .cosmic-scroll::-webkit-scrollbar-track {
-  background: rgba(121, 83, 199, 0.08);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 9999px;
 }
 .cosmic-scroll::-webkit-scrollbar-thumb {
-  background: rgba(121, 83, 199, 0.35);
+  background: rgba(167, 139, 250, 0.45);
   border-radius: 9999px;
 }
 .cosmic-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(121, 83, 199, 0.6);
+  background: rgba(167, 139, 250, 0.72);
 }
 
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(6deg); }
+  50% { transform: translateY(-24px) rotate(7deg); }
 }
 
 @keyframes fadeInUp {
-  0% { opacity: 0; transform: translateY(10px); }
+  0% { opacity: 0; transform: translateY(12px); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
 .fade-in-up {
-  animation: fadeInUp 0.3s ease-out both;
+  animation: fadeInUp 0.35s ease-out both;
 }
 
 @keyframes shake {
@@ -327,13 +301,7 @@ button:focus-visible {
 }
 
 .animate-shake {
-  animation: shake 0.36s ease-in-out;
-}
-
-@media (max-width: 640px) {
-  .floating-bg-item {
-    opacity: 0.45;
-  }
+  animation: shake 0.38s ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

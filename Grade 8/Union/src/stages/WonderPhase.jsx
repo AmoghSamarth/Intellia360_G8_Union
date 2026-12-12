@@ -47,18 +47,18 @@ export function WonderPhase({ muted, onNext }) {
       <div className="w-full max-w-3xl glass-card items-center text-center fade-in-up z-20 my-auto gap-4 sm:gap-5">
         <div className="w-full flex flex-col items-center">
           <div className="phase-band phase-band--wonder" />
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EDE5FF] text-[#5F3BB0] font-body font-800 text-sm mb-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-950/80 border border-purple-400/40 text-purple-200 font-display text-sm mb-2">
             <span>🔮</span>
-            <span>Wonder &amp; Curiosity</span>
+            <span>Phase 1: Wonder &amp; Curiosity</span>
           </div>
-          <h2 className="text-main-heading">Why Don&apos;t Lists Always Add Up?</h2>
+          <h2 className="text-main-heading text-purple-100">Why Don&apos;t Lists Always Add Up?</h2>
         </div>
 
         {/* Compact Sequence Stepper (One Idea at a Time) */}
         <div className="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl surface-panel">
-          <span className="text-supporting font-800 text-[#30264A]">
+          <span className="text-supporting font-800 text-slate-200">
             Mystery {qIdx + 1} of {WONDER_QUESTIONS.length} ·{' '}
-            <span className="text-[#7953C7]">{current.badge}</span>
+            <span className="text-purple-300">{current.badge}</span>
           </span>
 
           <div className="flex items-center gap-1.5" role="tablist" aria-label="Wonder mysteries">
@@ -73,10 +73,10 @@ export function WonderPhase({ muted, onNext }) {
                   aria-label={`Mystery ${idx + 1}: ${item.badge}`}
                   className={`w-9 h-9 rounded-full font-display text-sm transition cursor-pointer border flex items-center justify-center ${
                     active
-                      ? 'bg-[#7953C7] text-white border-[#5F3BB0] shadow-sm scale-105'
+                      ? 'bg-purple-500 text-white border-white shadow-[0_0_12px_rgba(192,132,252,0.7)] scale-105'
                       : solved
-                        ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
-                        : 'bg-white text-[#665B7D] border-[#DDD1FF] hover:border-[#7953C7]'
+                        ? 'bg-emerald-900/80 text-emerald-200 border-emerald-400/60'
+                        : 'bg-[#1a0a39] text-slate-300 border-purple-400/35 hover:border-purple-300'
                   }`}
                 >
                   {solved && !active ? '✓' : idx + 1}
@@ -87,13 +87,13 @@ export function WonderPhase({ muted, onNext }) {
         </div>
 
         {/* Single Focused Question Card */}
-        <div className="w-full bg-white border border-[#DDD1FF] rounded-2xl p-4 sm:p-6 flex flex-col items-center gap-4 shadow-soft">
+        <div className="w-full bg-[#23164e]/95 border border-purple-400/35 rounded-2xl p-4 sm:p-6 flex flex-col items-center gap-4 shadow-xl">
           {/* Highlighted Mathematical Clue */}
-          <div className="inline-flex items-center justify-center px-5 py-2 rounded-2xl surface-lavender">
-            <span className="text-number text-[#5F3BB0]">{current.statHighlight}</span>
+          <div className="inline-flex items-center justify-center px-5 py-2 rounded-2xl bg-[#1a0a39] border border-amber-400/40">
+            <span className="text-number text-amber-300">{current.statHighlight}</span>
           </div>
 
-          <p className="text-body text-[17px] sm:text-[18px] text-[#30264A] max-w-2xl leading-relaxed">
+          <p className="text-body text-[17px] sm:text-[18px] text-slate-100 max-w-2xl leading-relaxed">
             {current.question}
           </p>
 
@@ -107,10 +107,10 @@ export function WonderPhase({ muted, onNext }) {
             <button
               type="button"
               onClick={handleToggleHint}
-              className={`min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13.5px] sm:text-[14px] font-800 border transition cursor-pointer ${
+              className={`min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13.5px] sm:text-sm font-display border transition cursor-pointer ${
                 showHint
-                  ? 'bg-[#FFFBEB] border-[#F4C95D] text-[#30264A]'
-                  : 'bg-[#F7F4FF] hover:bg-[#EDE5FF] border-[#DDD1FF] text-[#665B7D] hover:text-[#30264A]'
+                  ? 'bg-amber-950/90 border-amber-400/70 text-amber-200'
+                  : 'bg-[#1a0a39] hover:bg-[#2a1760] border-purple-400/40 text-purple-200 hover:text-white'
               }`}
             >
               <span>💡</span>
@@ -120,7 +120,7 @@ export function WonderPhase({ muted, onNext }) {
 
           {/* Progressively Disclosed Hint */}
           {showHint && (
-            <div className="w-full px-4 py-3 rounded-xl bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] text-[14.5px] sm:text-[15px] font-bold flex items-center justify-between gap-3 text-left fade-in-up">
+            <div className="w-full px-4 py-3 rounded-xl bg-amber-950/75 border border-amber-400/50 text-amber-100 text-[14.5px] sm:text-[15px] font-bold flex items-center justify-between gap-3 text-left fade-in-up">
               <span>🤖 {current.hint}</span>
               <QuestionReplayButton
                 muted={muted}
@@ -136,15 +136,15 @@ export function WonderPhase({ muted, onNext }) {
               const isPicked = chosenOption === idx;
               const isRight = idx === current.correctIdx;
               let chipClass =
-                'bg-[#F7F4FF] border border-[#DDD1FF] text-[#30264A] hover:border-[#7953C7] hover:bg-[#EDE5FF]';
+                'bg-[#1a0a39]/90 border border-purple-400/35 text-slate-100 hover:border-amber-300 hover:bg-[#261254]';
               if (chosenOption != null) {
                 if (isCorrectChoice && isRight) {
                   chipClass =
-                    'bg-[#ECFDF5] border-2 border-[#4CAF82] text-[#21734E] shadow-sm';
+                    'bg-emerald-700/85 border-2 border-emerald-300 text-white shadow-md';
                 } else if (isPicked && !isRight) {
-                  chipClass = 'bg-[#FEF2F2] border-2 border-[#E87575] text-[#B53B3B]';
+                  chipClass = 'bg-rose-800/85 border-2 border-rose-300 text-white';
                 } else if (isCorrectChoice) {
-                  chipClass = 'bg-[#F7F4FF] border border-[#DDD1FF] text-[#665B7D] opacity-65';
+                  chipClass = 'bg-[#1a0a39]/50 border border-white/10 text-slate-400 opacity-60';
                 }
               }
               return (
@@ -165,8 +165,8 @@ export function WonderPhase({ muted, onNext }) {
             <div
               className={`w-full px-4 py-3 rounded-xl text-[14.5px] sm:text-[15.5px] font-extrabold fade-in-up flex items-center justify-between gap-3 ${
                 isCorrectChoice
-                  ? 'bg-[#ECFDF5] border border-[#4CAF82] text-[#21734E]'
-                  : 'bg-[#FEF2F2] border border-[#E87575] text-[#B53B3B]'
+                  ? 'bg-emerald-950/85 border border-emerald-400/60 text-emerald-200'
+                  : 'bg-rose-950/85 border border-rose-400/60 text-rose-200'
               }`}
             >
               <span className="text-left leading-snug flex-1">

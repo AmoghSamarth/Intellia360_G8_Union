@@ -33,25 +33,25 @@ export function PracticeWorldSelect({ worldResults, onPlay, onGoReflect }) {
           <div className="flex items-center gap-3 text-left">
             <span className="text-3xl sm:text-4xl">🎮</span>
             <div>
-              <h2 className="text-section-heading text-[#30264A]">
+              <h2 className="text-section-heading text-emerald-200">
                 Union Quest Game Worlds
               </h2>
-              <p className="text-supporting mt-0.5">
+              <p className="text-supporting text-emerald-300 mt-0.5">
                 10 Worlds · Guided → Independent → Timed → Boss Battle (Need 4/10 to Unlock Next)
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="bg-[#FFFBEB] border border-[#F4C95D] rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm">
-              <span className="text-lg">⭐</span>
-              <span className="font-display text-base text-[#30264A]">
+            <div className="bg-[#1a0a39]/90 border-2 border-emerald-400/45 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg">
+              <span className="text-amber-400 text-lg">⭐</span>
+              <span className="font-display text-white text-base">
                 {totalStars} / 30
               </span>
             </div>
 
             {allWorldsCompleted && (
-              <button onClick={onGoReflect} className="btn-gold px-5 py-2">
+              <button onClick={onGoReflect} className="btn-gold px-5 py-2 animate-bounce">
                 Go to Reflect 📝
               </button>
             )}
@@ -69,26 +69,26 @@ export function PracticeWorldSelect({ worldResults, onPlay, onGoReflect }) {
                 key={w.id}
                 disabled={!unlocked}
                 onClick={() => unlocked && onPlay(idx)}
-                className={`p-4 rounded-2xl border-2 flex flex-col items-center justify-between text-center transition min-h-[164px] ${
+                className={`p-4 rounded-2xl border-2 flex flex-col items-center justify-between text-center transition-all duration-300 min-h-[164px] ${
                   unlocked
-                    ? 'bg-white border-[#CBB9F8] hover:border-[#369B6E] hover:-translate-y-0.5 cursor-pointer shadow-soft'
-                    : 'bg-[#F7F4FF] border-[#E5E0F5] opacity-60 cursor-not-allowed'
+                    ? 'bg-[#1a0a39]/95 border-emerald-400/50 hover:border-emerald-300 hover:scale-[1.02] cursor-pointer shadow-xl'
+                    : 'bg-[#140933]/45 border-white/10 opacity-50 cursor-not-allowed'
                 }`}
               >
-                <div className="w-full flex items-center justify-between text-[13px] font-800 text-[#665B7D]">
-                  <span className="bg-[#EDE5FF] text-[#5F3BB0] px-2.5 py-0.5 rounded-md">
-                    W{idx + 1}
-                  </span>
-                  <span className="text-[#21734E] font-mono">{w.range}</span>
+                <div className="w-full flex items-center justify-between text-[13px] font-black text-slate-300">
+                  <span className="bg-white/10 px-2.5 py-0.5 rounded-md">W{idx + 1}</span>
+                  <span className="text-emerald-300 font-mono">{w.range}</span>
                 </div>
 
-                <span className="text-4xl my-2">{unlocked ? w.icon : '🔒'}</span>
+                <span className="text-4xl my-2 drop-shadow-md">
+                  {unlocked ? w.icon : '🔒'}
+                </span>
 
                 <div className="flex flex-col items-center">
-                  <span className="font-display text-[17px] text-[#30264A] leading-tight">
+                  <span className="font-display text-white text-[17px] leading-tight">
                     {w.name}
                   </span>
-                  <span className="text-supporting text-[13.5px] mt-0.5">
+                  <span className="text-[13px] font-bold text-cyan-300 mt-0.5">
                     {w.modeLabel}
                   </span>
                 </div>
@@ -96,15 +96,15 @@ export function PracticeWorldSelect({ worldResults, onPlay, onGoReflect }) {
                 <div className="mt-2">
                   {unlocked ? (
                     stars != null && stars > 0 ? (
-                      <span className="text-[#D97706] text-base tracking-widest font-black">
+                      <span className="text-amber-400 text-base tracking-widest font-black">
                         {'★'.repeat(stars)}
                         {'☆'.repeat(3 - stars)}
                       </span>
                     ) : (
-                      <span className="text-[#21734E] text-sm font-900">Play →</span>
+                      <span className="text-emerald-400 text-sm font-900">Play →</span>
                     )
                   ) : (
-                    <span className="text-[#665B7D] text-[13px] font-extrabold">
+                    <span className="text-slate-400 text-[13px] font-extrabold">
                       Locked (4/10)
                     </span>
                   )}
@@ -362,37 +362,37 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
         <div className="w-full flex items-center justify-between gap-2 px-1">
           <button
             onClick={() => onFinish(worldIndex, null)}
-            className="btn-secondary min-h-[40px] px-4 py-1.5 text-[14px] sm:text-[15px]"
+            className="btn-secondary min-h-[40px] px-4 py-1.5 text-sm"
           >
             ← Worlds
           </button>
 
-          <span className="bg-white border border-[#CBB9F8] text-[#5F3BB0] font-display text-[13.5px] sm:text-sm px-4 py-1.5 rounded-full shadow-sm">
+          <span className="bg-[#1a0a39]/90 border border-cyan-400/45 text-cyan-300 font-display text-sm px-4 py-1.5 rounded-full">
             {world.modeLabel}
           </span>
         </div>
 
         {/* Main Quiz Card */}
-        <div className="w-full glass-card items-center relative gap-3.5">
+        <div className="w-full bg-[#1b0e43]/95 border-2 border-purple-400/40 rounded-3xl p-4 sm:p-6 shadow-2xl backdrop-blur-md flex flex-col items-center relative gap-3.5">
           {/* Top World Header Pill */}
-          <div className="bg-[#7953C7] text-white font-display text-lg sm:text-xl px-6 py-2 rounded-full shadow-soft flex items-center gap-2">
+          <div className="bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white font-display text-base sm:text-xl px-6 py-1.5 rounded-full shadow-[0_0_24px_rgba(244,63,94,0.65)] flex items-center gap-2">
             <span>{world.icon}</span>
             <span>{world.name}</span>
           </div>
 
           {/* Stats Bar */}
-          <div className="w-full flex flex-wrap items-center justify-between gap-2 px-1 sm:px-6">
-            <div className="surface-panel px-4 py-1.5 flex items-center gap-1.5">
-              <span className="text-base">⭐</span>
-              <span className="font-display text-sm sm:text-base text-[#30264A]">
+          <div className="w-full flex flex-wrap items-center justify-between gap-2 px-1 sm:px-8">
+            <div className="bg-[#11072d] border border-purple-400/35 rounded-full px-4 py-1.5 flex items-center gap-1.5 shadow-inner">
+              <span className="text-amber-400 text-base">⭐</span>
+              <span className="font-display text-white text-sm sm:text-base">
                 {correctCount * xpReward} XP
               </span>
             </div>
 
             <div className="flex items-center gap-1.5" aria-label={`${lives} of 3 hearts remaining`}>
               {[1, 2, 3].map((h) => (
-                <span key={h} className="text-xl sm:text-2xl">
-                  {h <= lives ? '❤️' : '🤍'}
+                <span key={h} className="text-xl sm:text-2xl drop-shadow-[0_0_12px_rgba(239,68,68,0.7)]">
+                  {h <= lives ? '❤️' : '🖤'}
                 </span>
               ))}
             </div>
@@ -401,18 +401,18 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
               <div
                 className={`border rounded-full px-4 py-1.5 flex items-center gap-1.5 font-display text-sm sm:text-base ${
                   timeLeft <= 7
-                    ? 'bg-[#FEF2F2] border-[#E87575] text-[#B53B3B] animate-pulse'
-                    : 'bg-[#F0F9FF] border-[#0EA5E9]/50 text-[#0369A1]'
+                    ? 'bg-rose-950 border-rose-400 text-rose-200 animate-pulse'
+                    : 'bg-[#11072d] border-cyan-400/45 text-cyan-300'
                 }`}
               >
                 <span>⏱️</span>
                 <span>{timeLeft}s</span>
               </div>
             ) : (
-              <div className="surface-panel px-4 py-1.5 flex items-center gap-1.5">
-                <span className="text-base">🔥</span>
-                <span className="font-display text-sm sm:text-base text-[#D97706]">
-                  {streak}x Streak
+              <div className="bg-[#11072d] border border-purple-400/35 rounded-full px-4 py-1.5 flex items-center gap-1.5 shadow-inner">
+                <span className="text-amber-400 text-base">🔥</span>
+                <span className="font-display text-amber-300 text-sm sm:text-base">
+                  {streak}x
                 </span>
               </div>
             )}
@@ -420,14 +420,16 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
 
           {/* Boss HP or Progress Bar */}
           <div className="w-full">
-            <div className="w-full flex items-center justify-between text-supporting text-[14px] font-800 px-1 mb-1.5">
+            <div className="w-full flex items-center justify-between text-supporting text-sm font-800 text-slate-300 px-1 mb-1.5">
               <span>{isBoss ? `👑 Union Boss HP: ${bossHpRemaining}/10` : `Question ${qIndex + 1} of 10`}</span>
               <span>{progressPercent}%</span>
             </div>
-            <div className="w-full h-2.5 bg-[#EDE5FF] rounded-full overflow-hidden border border-[#DDD1FF]">
+            <div className="w-full h-2.5 bg-purple-950/85 rounded-full overflow-hidden border border-purple-400/25">
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
-                  isBoss ? 'bg-gradient-to-r from-[#F4C95D] to-[#E87575]' : 'bg-[#7953C7]'
+                  isBoss
+                    ? 'bg-gradient-to-r from-amber-400 to-rose-500 shadow-[0_0_14px_rgba(244,63,94,0.85)]'
+                    : 'bg-cyan-400 shadow-[0_0_14px_rgba(56,189,248,0.8)]'
                 }`}
                 style={{ width: `${progressPercent}%` }}
               />
@@ -436,9 +438,9 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
 
           {isGameOver ? (
             <div className="w-full flex flex-col items-center justify-center gap-4 py-6 fade-in-up">
-              <span className="text-6xl">🥺</span>
-              <h3 className="text-section-heading text-[#B53B3B]">Out of Hearts!</h3>
-              <p className="text-body text-[#665B7D] max-w-lg text-center">
+              <span className="text-6xl drop-shadow-lg">🥺</span>
+              <h3 className="text-section-heading text-rose-400">Out of Hearts!</h3>
+              <p className="text-body text-slate-200 max-w-lg text-center">
                 SetBot says: &ldquo;No worries! Review your union rules and try again to master {world.name}!&rdquo;
               </p>
 
@@ -455,9 +457,9 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
             </div>
           ) : (
             <div className="w-full flex flex-col items-center gap-4 mt-2">
-              {/* Question Card */}
-              <div className="w-full surface-panel p-5 sm:p-6 pt-7 flex flex-col items-center relative shadow-sm">
-                <div className="bg-[#F4C95D] border border-[#D9A226] text-[#30264A] font-display text-[13.5px] px-5 py-1 rounded-full shadow-sm absolute -top-3.5">
+              {/* Inner Question Box */}
+              <div className="w-full bg-[#11072d] border-2 border-purple-400/35 rounded-3xl p-5 sm:p-6 pt-7 flex flex-col items-center relative shadow-inner">
+                <div className="bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 font-display text-[13.5px] px-5 py-1 rounded-full shadow-[0_0_18px_rgba(250,204,21,0.65)] absolute -top-3.5 tracking-wide">
                   ✦ {qData.tag}
                 </div>
 
@@ -467,7 +469,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                   </div>
                 )}
 
-                <p className="text-question text-[#30264A] max-w-3xl text-center mt-1">
+                <p className="text-question text-white max-w-3xl text-center mt-1">
                   {qData.prompt}
                 </p>
 
@@ -479,7 +481,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                   {canUseCardHints && (
                     <button
                       onClick={handleProgressiveHint}
-                      className="min-h-[38px] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[#30264A] font-display text-[14px] px-4 py-1.5 rounded-full cursor-pointer transition"
+                      className="min-h-[38px] bg-purple-900/75 hover:bg-purple-800 border border-purple-400/50 text-purple-100 font-display text-sm px-4 py-1.5 rounded-full cursor-pointer transition"
                     >
                       💡{' '}
                       {hintLevel === 0
@@ -498,7 +500,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                     {hintsList.slice(0, hintLevel).map((hText, hIdx) => (
                       <div
                         key={hIdx}
-                        className="flex items-center justify-between gap-2 text-[14.5px] text-[#30264A] font-bold bg-[#FFFBEB] border border-[#F4C95D] px-3.5 py-2 rounded-xl text-left"
+                        className="flex items-center justify-between gap-2 text-[14.5px] text-amber-200 font-bold bg-amber-950/70 border border-amber-400/45 px-3.5 py-2 rounded-xl text-left"
                       >
                         <span>
                           💡 Hint {hIdx + 1}: {hText}
@@ -519,17 +521,15 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
                   {qData.options.map((opt, idx) => {
                     let btnStyle =
-                      'bg-white border-2 border-[#DDD1FF] text-[#30264A] hover:border-[#7953C7] hover:bg-[#F7F4FF]';
+                      'bg-[#1a0a39]/95 border-2 border-purple-400/35 text-white hover:border-cyan-400 hover:bg-[#261254]';
                     if (submitted) {
                       if (idx === qData.correctIndex) {
                         btnStyle =
-                          'bg-[#ECFDF5] text-[#21734E] border-2 border-[#4CAF82] shadow-sm';
+                          'bg-emerald-600 text-white border-2 border-emerald-300 shadow-[0_0_20px_rgba(52,211,153,0.6)] scale-[1.01]';
                       } else if (idx === selectedIdx) {
-                        btnStyle =
-                          'bg-[#FEF2F2] text-[#B53B3B] border-2 border-[#E87575] animate-shake';
+                        btnStyle = 'bg-rose-600 text-white border-2 border-rose-300 animate-shake';
                       } else {
-                        btnStyle =
-                          'bg-[#F7F4FF] border-2 border-[#E5E0F5] text-[#665B7D] opacity-55';
+                        btnStyle = 'bg-[#140933]/40 border-2 border-white/10 text-slate-400 opacity-45';
                       }
                     }
 
@@ -538,7 +538,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                         key={idx}
                         disabled={submitted}
                         onClick={() => handleMcqClick(idx)}
-                        className={`min-h-[54px] py-3 sm:py-4 px-5 rounded-2xl font-display text-[16px] sm:text-lg transition cursor-pointer text-center shadow-sm ${btnStyle}`}
+                        className={`min-h-[54px] py-3 sm:py-4 px-5 rounded-2xl font-display text-[16px] sm:text-lg transition-all duration-200 cursor-pointer text-center shadow-lg ${btnStyle}`}
                       >
                         {opt}
                       </button>
@@ -554,15 +554,15 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                     {qData.choices.map((ch) => {
                       const picked = multiPicked.includes(ch);
                       let cls =
-                        'bg-white border-2 border-[#DDD1FF] text-[#30264A] hover:border-[#7953C7]';
+                        'bg-[#1a0a39] border-2 border-purple-400/40 text-white hover:border-cyan-400';
                       if (picked) {
-                        cls = 'bg-[#7953C7] text-white border-2 border-[#5F3BB0] shadow-sm scale-105';
+                        cls = 'bg-cyan-400 text-slate-950 border-2 border-white shadow-md scale-105';
                       }
                       if (submitted) {
                         if (qData.correctElements.includes(ch)) {
-                          cls = 'bg-[#ECFDF5] text-[#21734E] border-2 border-[#4CAF82]';
+                          cls = 'bg-emerald-600 text-white border-2 border-emerald-300';
                         } else if (picked) {
-                          cls = 'bg-[#FEF2F2] text-[#B53B3B] border-2 border-[#E87575]';
+                          cls = 'bg-rose-600 text-white border-2 border-rose-300';
                         }
                       }
                       return (
@@ -584,7 +584,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                   <button
                     disabled={submitted || multiPicked.length === 0}
                     onClick={handleMultiSubmit}
-                    className="btn-gold px-8 py-2.5 disabled:opacity-45 disabled:cursor-not-allowed"
+                    className="btn-gold px-8 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Check Set ✨
                   </button>
@@ -603,12 +603,12 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
                     placeholder="Enter number"
                     value={numAnswer}
                     onChange={(e) => setNumAnswer(e.target.value)}
-                    className="bg-white border-2 border-[#7953C7]/60 focus:border-[#7953C7] rounded-xl px-5 py-2.5 text-[#30264A] font-display text-lg text-center outline-none w-44 shadow-sm min-h-[48px]"
+                    className="bg-[#1a0a39] border-2 border-cyan-400/70 rounded-xl px-5 py-2.5 text-white font-display text-lg text-center outline-none focus:border-amber-400 w-44 shadow-inner min-h-[48px]"
                   />
                   <button
                     type="submit"
                     disabled={submitted || numAnswer.trim() === ''}
-                    className="btn-gold px-7 py-2.5 disabled:opacity-45 disabled:cursor-not-allowed"
+                    className="btn-gold px-7 py-2.5 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Submit ✨
                   </button>

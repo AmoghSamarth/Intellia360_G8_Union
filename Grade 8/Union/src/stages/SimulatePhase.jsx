@@ -103,7 +103,7 @@ export function SimulatePhase({ muted, onNext }) {
               <span>🧪</span>
               <span>Simulation Stations</span>
             </h2>
-            <span className="bg-[#E0F2FE] border border-[#38BDF8]/60 text-[#0369A1] text-sm font-extrabold px-3.5 py-1 rounded-full">
+            <span className="bg-[#1a0a39] border border-cyan-400/45 text-cyan-300 text-sm font-black px-3.5 py-1 rounded-full">
               {countCompletedActivities(completed)} / 9 Labs Completed
             </span>
           </div>
@@ -111,7 +111,7 @@ export function SimulatePhase({ muted, onNext }) {
 
         {/* Responsive 12-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 w-full items-stretch">
-          {/* Left Column: Station Cards & Go Practice CTA */}
+          {/* Left Column: Station Sidebar Tabs + Practice CTA */}
           <div className="lg:col-span-4 flex flex-col justify-between gap-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
               {STATION_META.map((meta, idx) => {
@@ -124,27 +124,27 @@ export function SimulatePhase({ muted, onNext }) {
                   <button
                     key={sNum}
                     onClick={() => handleSelectStation(sNum)}
-                    className={`p-3.5 sm:p-4 rounded-2xl border-2 flex items-center justify-between text-left transition ${
+                    className={`p-3.5 sm:p-4 rounded-2xl border-2 flex items-center justify-between text-left transition-all duration-200 ${
                       active
-                        ? 'border-[#0EA5E9] bg-[#F0F9FF] text-[#30264A] shadow-soft cursor-pointer'
+                        ? 'border-cyan-400 bg-[#222d5d] text-white shadow-[0_0_22px_rgba(56,189,248,0.38)] cursor-pointer'
                         : unlocked
-                          ? 'border-[#DDD1FF] bg-white text-[#30264A] hover:border-[#7953C7] cursor-pointer'
-                          : 'border-[#E5E0F5] bg-[#F7F4FF] text-[#665B7D] opacity-65 cursor-not-allowed'
+                          ? 'border-purple-400/35 bg-[#180c3b]/90 text-slate-200 hover:border-cyan-400/60 cursor-pointer'
+                          : 'border-white/10 bg-[#140933]/55 text-slate-400 opacity-65 cursor-not-allowed'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl font-bold shrink-0 ${
-                          active ? 'bg-[#0EA5E9]/20 text-[#0369A1]' : 'bg-[#EDE5FF] text-[#5F3BB0]'
+                        className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xl font-bold shrink-0 ${
+                          active ? 'bg-cyan-500/30 text-cyan-300' : 'bg-white/10 text-white'
                         }`}
                       >
                         {stationIcons[idx]}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-display text-[16px] sm:text-[17px] leading-tight text-[#30264A]">
+                        <p className="font-display text-[16px] sm:text-[17px] leading-tight">
                           {meta.shortTitle}
                         </p>
-                        <p className="text-supporting text-[13.5px] mt-0.5">
+                        <p className="text-[13px] font-extrabold text-slate-300 mt-0.5">
                           {meta.subtitle} ({doneCnt}/3)
                         </p>
                       </div>
@@ -167,8 +167,8 @@ export function SimulatePhase({ muted, onNext }) {
               }}
               className={`w-full min-h-[48px] font-display text-base py-3 px-5 rounded-full transition flex items-center justify-center gap-2 ${
                 allNineCompleted
-                  ? 'btn-gold cursor-pointer'
-                  : 'bg-[#EDE5FF] border border-[#CBB9F8] text-[#665B7D] cursor-not-allowed'
+                  ? 'btn-gold shadow-[0_0_25px_rgba(250,204,21,0.65)] cursor-pointer'
+                  : 'bg-white/10 border-2 border-white/15 text-slate-300 cursor-not-allowed'
               }`}
             >
               <span>
@@ -181,10 +181,10 @@ export function SimulatePhase({ muted, onNext }) {
           </div>
 
           {/* Right Column: Active Station Workspace */}
-          <div className="lg:col-span-8 surface-panel p-4 sm:p-6 flex flex-col justify-between gap-4">
-            {/* Activity Header + Stepper Pills */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#DDD1FF] pb-3">
-              <h3 className="text-card-heading text-[#0369A1] flex items-center gap-2">
+          <div className="lg:col-span-8 bg-[#180c3b]/95 border-2 border-purple-400/35 rounded-3xl p-4 sm:p-6 flex flex-col justify-between gap-4 shadow-inner">
+            {/* Activity Header + Pills */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/15 pb-3">
+              <h3 className="text-card-heading text-cyan-300 flex items-center gap-2">
                 <span>{completed[currentKey] ? '✅' : '🧪'}</span>
                 <span>{currentHeader.title}</span>
               </h3>
@@ -205,14 +205,14 @@ export function SimulatePhase({ muted, onNext }) {
                         setGateWarning(null);
                         setActIdx(i);
                       }}
-                      className={`min-h-[36px] px-3 py-1 rounded-full font-display text-sm transition border ${
+                      className={`min-h-[36px] px-3 py-1 rounded-full font-display text-sm transition ${
                         actIdx === i
-                          ? 'bg-[#0EA5E9] text-white border-[#0284C7] shadow-sm'
+                          ? 'bg-cyan-400 text-slate-950'
                           : completed[k]
-                            ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82] cursor-pointer'
+                            ? 'bg-emerald-800/80 text-emerald-200 cursor-pointer'
                             : canJump
-                              ? 'bg-white text-[#30264A] border-[#DDD1FF] hover:border-[#7953C7] cursor-pointer'
-                              : 'bg-[#F7F4FF] text-[#665B7D] border-[#DDD1FF] opacity-55 cursor-not-allowed'
+                              ? 'bg-white/10 text-slate-200 cursor-pointer'
+                              : 'bg-white/5 text-slate-500 cursor-not-allowed'
                       }`}
                     >
                       {completed[k] ? '✓ ' : ''}A{i + 1}
@@ -224,7 +224,7 @@ export function SimulatePhase({ muted, onNext }) {
 
             {/* Instructions + Replay */}
             <div className="flex items-start justify-between gap-3">
-              <p className="text-body text-[16px] sm:text-[17px] text-[#30264A] text-left flex-1">
+              <p className="text-body text-[16px] sm:text-[17px] text-slate-100 text-left flex-1">
                 {currentHeader.desc}
               </p>
               <QuestionReplayButton
@@ -234,7 +234,7 @@ export function SimulatePhase({ muted, onNext }) {
             </div>
 
             {gateWarning && (
-              <div className="px-4 py-2.5 rounded-xl bg-[#FFFBEB] border border-[#F4C95D] text-[#9A6B0A] text-[14.5px] font-extrabold text-center fade-in-up">
+              <div className="px-4 py-2.5 rounded-xl bg-amber-950/90 border border-amber-400/60 text-amber-200 text-[14.5px] font-extrabold text-center fade-in-up">
                 🔒 {gateWarning}
               </div>
             )}
@@ -251,11 +251,11 @@ export function SimulatePhase({ muted, onNext }) {
             )}
 
             {/* Bottom Activity Step Buttons */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#DDD1FF] pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/15 pt-3">
               <button
                 onClick={prevActivity}
                 disabled={station === 1 && actIdx === 0}
-                className="btn-secondary text-[14.5px] px-4 sm:px-6 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="btn-secondary text-sm px-5 disabled:opacity-35 disabled:cursor-not-allowed"
               >
                 ← Previous Activity
               </button>
@@ -264,8 +264,8 @@ export function SimulatePhase({ muted, onNext }) {
                 onClick={nextActivity}
                 className={
                   completed[currentKey]
-                    ? 'btn-gold text-[15px] px-5 sm:px-7'
-                    : 'btn-secondary text-[14.5px] px-5 sm:px-6'
+                    ? 'btn-gold text-sm sm:text-base px-6'
+                    : 'btn-secondary text-sm px-5'
                 }
               >
                 <span>

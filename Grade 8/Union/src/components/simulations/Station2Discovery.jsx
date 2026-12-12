@@ -93,10 +93,10 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
           onDrop={(e) => handleDropZone(e, zoneId)}
           onClick={() => selectedTileId && placeItem(selectedTileId, zoneId)}
           className={`rounded-2xl p-3 border-2 flex flex-col items-center justify-start min-h-[108px] transition ${accentClass} ${
-            selectedTileId ? 'cursor-pointer ring-2 ring-[#F4C95D]' : ''
+            selectedTileId ? 'cursor-pointer ring-2 ring-amber-400/70' : ''
           }`}
         >
-          <span className="text-[13px] font-900 mb-2 text-center leading-tight">{title}</span>
+          <span className="text-[13px] font-black mb-2 text-center leading-tight">{title}</span>
           <div className="flex flex-wrap gap-1.5 justify-center">
             {zoneItems.map((item) => (
               <button
@@ -106,10 +106,10 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
                   removeItem(item.id);
                 }}
                 title="Click to return to dock"
-                className={`w-8 h-8 rounded-lg font-display text-sm flex items-center justify-center cursor-pointer transition border ${
+                className={`w-8 h-8 rounded-lg font-display text-sm flex items-center justify-center cursor-pointer transition ${
                   misplaced.includes(item.id)
-                    ? 'bg-[#E87575] text-white border-[#B53B3B] animate-shake'
-                    : 'bg-white hover:bg-[#FEF2F2] text-[#30264A] border-[#CBB9F8]'
+                    ? 'bg-rose-600 text-white border border-rose-200 animate-shake'
+                    : 'bg-white/15 hover:bg-rose-500/50 text-white border border-white/25'
                 }`}
               >
                 {item.value}
@@ -121,10 +121,10 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
     };
 
     return (
-      <div className="flex flex-col items-center gap-3.5 bg-white border border-[#CBB9F8] rounded-2xl p-4 sm:p-5 shadow-soft justify-between">
+      <div className="flex flex-col items-center gap-3.5 bg-[#23164e]/95 border-2 border-cyan-400/40 rounded-2xl p-4 sm:p-5 shadow-xl justify-between">
         {/* Number Tile Dock */}
         <div className="w-full flex flex-col items-center gap-2">
-          <span className="text-label text-[#0369A1]">
+          <span className="text-label text-cyan-300">
             {selectedTileId
               ? 'Now tap a Venn box below to place your selected number:'
               : 'Tap or drag each number (1–10) into its Venn region:'}
@@ -141,16 +141,16 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
                   }
                   className={`w-10 h-10 rounded-xl font-display text-base transition cursor-grab active:cursor-grabbing border-2 ${
                     selectedTileId === item.id
-                      ? 'bg-[#F4C95D] text-[#30264A] border-[#D9A226] scale-105 shadow-sm'
-                      : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF] hover:border-[#0EA5E9]'
+                      ? 'bg-amber-400 text-slate-950 border-white scale-105 shadow-md'
+                      : 'bg-[#1a0a39] text-white border-purple-400/45 hover:border-cyan-400'
                   }`}
                 >
                   {item.value}
                 </button>
               ))
             ) : (
-              <span className="text-[14.5px] font-extrabold text-[#21734E]">
-                All 10 tiles placed! Tap a placed tile to move it back.
+              <span className="text-[14.5px] font-extrabold text-emerald-300">
+                All 10 tiles placed! Click a placed tile to move it back.
               </span>
             )}
           </div>
@@ -161,29 +161,29 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
           <ZoneBox
             zoneId="a_only"
             title="A Only (Even)"
-            accentClass="bg-[#F0F9FF] border-[#0EA5E9]/60 text-[#0369A1]"
+            accentClass="bg-cyan-950/55 border-cyan-400/60 text-cyan-200"
           />
           <ZoneBox
             zoneId="overlap"
             title="Both (A ∩ B)"
-            accentClass="bg-[#FFFBEB] border-[#F4C95D] text-[#9A6B0A]"
+            accentClass="bg-amber-950/50 border-amber-400/70 text-amber-200"
           />
           <ZoneBox
             zoneId="b_only"
             title="B Only (×3)"
-            accentClass="bg-[#F5F1FF] border-[#7953C7]/50 text-[#5F3BB0]"
+            accentClass="bg-purple-950/55 border-purple-400/60 text-purple-200"
           />
           <ZoneBox
             zoneId="outside"
             title="Outside (Neither)"
-            accentClass="bg-[#F8FAFC] border-[#CBD5E1] text-[#475569]"
+            accentClass="bg-[#160a33]/85 border-white/25 text-slate-300"
           />
         </div>
 
         {/* Live Union Strip */}
-        <div className="w-full surface-lavender px-4 py-2.5 rounded-xl text-center">
-          <span className="text-label text-[#5F3BB0] mr-2">Live A ∪ B:</span>
-          <span className="font-display text-base sm:text-lg text-[#30264A]">
+        <div className="w-full bg-[#1a0a39] border border-cyan-400/35 rounded-xl px-4 py-2.5 text-center">
+          <span className="text-label text-cyan-300 mr-2">Live A ∪ B:</span>
+          <span className="font-display text-base sm:text-lg text-amber-300">
             {formatRoster(currentUnionValues)}
           </span>
         </div>
@@ -198,7 +198,7 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
               setShowHint2A(next);
               if (next && !muted) narrateHint(cfg.hint, true);
             }}
-            className="min-h-[42px] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[#30264A] font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer"
+            className="min-h-[42px] bg-purple-900/80 hover:bg-purple-800 border border-purple-400/50 text-purple-100 font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer"
           >
             💡 Hint
           </button>
@@ -208,24 +208,24 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
               setPlacements({});
               setSortFeedback(null);
             }}
-            className="btn-secondary min-h-[42px] text-[14.5px] px-4 py-2"
+            className="min-h-[42px] bg-white/10 hover:bg-white/20 text-slate-100 font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer border border-white/15"
           >
             Reset
           </button>
         </div>
 
         {showHint2A && (
-          <div className="p-3 bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
+          <div className="p-3 bg-amber-950/90 border border-amber-400/50 text-amber-200 rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
             <span>💡 {cfg.hint}</span>
             <QuestionReplayButton muted={muted} label="" onReplay={() => narrateHint(cfg.hint, true)} />
           </div>
         )}
         {sortFeedback && (
           <div
-            className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-800 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
+            className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-900 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
               sortFeedback.ok
-                ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
-                : 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
+                ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/60'
+                : 'bg-rose-950/90 text-rose-300 border-rose-400/60'
             }`}
           >
             <span className="flex-1">{sortFeedback.msg}</span>
@@ -286,10 +286,10 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
     };
 
     return (
-      <div className="flex flex-col items-center gap-4 bg-white border border-[#CBB9F8] rounded-2xl p-4 sm:p-5 shadow-soft justify-between">
+      <div className="flex flex-col items-center gap-4 bg-[#23164e]/95 border-2 border-cyan-400/40 rounded-2xl p-4 sm:p-5 shadow-xl justify-between">
         {/* Interactive Overlap Toggles */}
         <div className="w-full flex flex-col items-center gap-2">
-          <span className="text-label text-[#0369A1]">
+          <span className="text-label text-cyan-300">
             Toggle Shared Students in the Overlap (Both Drama &amp; Band):
           </span>
           <div className="flex flex-wrap justify-center gap-2">
@@ -299,10 +299,10 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
                 <button
                   key={name}
                   onClick={() => toggleMember(name)}
-                  className={`min-h-[42px] px-4 py-1.5 rounded-full font-display text-[14.5px] cursor-pointer transition border ${
+                  className={`min-h-[42px] px-4 py-1.5 rounded-full font-display text-[14.5px] cursor-pointer transition border-2 ${
                     active
-                      ? 'bg-[#F4C95D] text-[#30264A] border-[#D9A226] shadow-sm'
-                      : 'bg-[#F7F4FF] text-[#665B7D] border-[#DDD1FF] hover:border-[#7953C7]'
+                      ? 'bg-amber-400 text-slate-950 border-white shadow-md'
+                      : 'bg-[#1a0a39] text-slate-200 border-purple-400/35 hover:border-amber-300'
                   }`}
                 >
                   {active ? '✓ In Overlap: ' : '+ Add Overlap: '}
@@ -315,22 +315,22 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
 
         {/* Dual Live Meters */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-          <div className="bg-[#FEF2F2] border border-[#E87575]/60 rounded-2xl p-3.5 text-center">
-            <span className="text-label text-[#B53B3B]">Naive Sum: n(A) + n(B)</span>
-            <div className="font-display text-2xl sm:text-3xl text-[#B53B3B] my-1">
+          <div className="bg-[#1a0a39]/90 border border-rose-400/45 rounded-2xl p-3.5 text-center">
+            <span className="text-label text-rose-300">Naive Sum: n(A) + n(B)</span>
+            <div className="font-display text-2xl sm:text-3xl text-rose-300 my-1">
               {setA.length} + {setB.length} = {naiveSum}
             </div>
-            <span className="text-supporting text-[14px]">
+            <span className="text-supporting text-[14px] text-slate-300">
               Counts {sharedActive.length} overlap member(s) twice!
             </span>
           </div>
 
-          <div className="bg-[#ECFDF5] border border-[#4CAF82]/70 rounded-2xl p-3.5 text-center">
-            <span className="text-label text-[#21734E]">True Union: n(A ∪ B)</span>
-            <div className="font-display text-2xl sm:text-3xl text-[#21734E] my-1">
+          <div className="bg-[#1a0a39]/90 border border-emerald-400/50 rounded-2xl p-3.5 text-center">
+            <span className="text-label text-emerald-300">True Union: n(A ∪ B)</span>
+            <div className="font-display text-2xl sm:text-3xl text-amber-300 my-1">
               {trueCount} unique students
             </div>
-            <span className="text-supporting text-[14px]">
+            <span className="text-supporting text-[14px] text-slate-300">
               A ∪ B = {formatRoster(union)}
             </span>
           </div>
@@ -338,7 +338,7 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
 
         {/* Rule Lock-in */}
         <div className="w-full flex flex-col items-center gap-2.5">
-          <span className="text-body text-[15.5px] sm:text-base font-800 text-[#30264A]">
+          <span className="text-body text-[15.5px] sm:text-base font-extrabold text-white">
             Lock in the rule: n(A ∪ B) = n(A) + n(B) ...
           </span>
           <div className="flex flex-wrap justify-center gap-2">
@@ -352,10 +352,10 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
                 onClick={() => handleLockRule(opt.id)}
                 className={`min-h-[42px] px-4 py-2 rounded-xl font-display text-[14.5px] cursor-pointer transition border-2 ${
                   ruleChoice === opt.id && opt.id === 'overlap'
-                    ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+                    ? 'bg-emerald-600 text-white border-emerald-300'
                     : ruleChoice === opt.id
-                      ? 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
-                      : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF] hover:border-[#7953C7]'
+                      ? 'bg-rose-700 text-white border-rose-300'
+                      : 'bg-[#1a0a39] text-slate-100 border-purple-400/45 hover:border-cyan-400'
                 }`}
               >
                 {opt.label}
@@ -367,7 +367,7 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
                 setShowHint2B(next);
                 if (next && !muted) narrateHint(cfg.hint, true);
               }}
-              className="min-h-[42px] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[#30264A] font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer"
+              className="min-h-[42px] bg-purple-900/80 hover:bg-purple-800 border border-purple-400/50 text-purple-100 font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer"
             >
               💡 Hint
             </button>
@@ -375,17 +375,17 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
         </div>
 
         {showHint2B && (
-          <div className="p-3 bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
+          <div className="p-3 bg-amber-950/90 border border-amber-400/50 text-amber-200 rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
             <span>💡 {cfg.hint}</span>
             <QuestionReplayButton muted={muted} label="" onReplay={() => narrateHint(cfg.hint, true)} />
           </div>
         )}
         {feedback2B && (
           <div
-            className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-800 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
+            className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-900 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
               feedback2B.ok
-                ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
-                : 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
+                ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/60'
+                : 'bg-rose-950/90 text-rose-300 border-rose-400/60'
             }`}
           >
             <span className="flex-1">{feedback2B.msg}</span>
@@ -447,8 +447,8 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
   };
 
   return (
-    <div className="flex flex-col items-center gap-3.5 bg-white border border-[#CBB9F8] rounded-2xl p-4 sm:p-5 shadow-soft justify-between">
-      <div className="text-[15px] font-800 text-[#5F3BB0] surface-lavender px-4 py-2 rounded-xl">
+    <div className="flex flex-col items-center gap-3.5 bg-[#23164e]/95 border-2 border-cyan-400/40 rounded-2xl p-4 sm:p-5 shadow-xl justify-between">
+      <div className="text-[15px] font-extrabold text-amber-200 bg-[#1a0a39] px-4 py-2 rounded-xl border border-amber-400/35">
         P = &#123;2, 4&#125; &nbsp;|&nbsp; Q = &#123;4, 6&#125; &nbsp;|&nbsp; Ø = &#123; &#125;
       </div>
 
@@ -461,17 +461,17 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
               key={t.id}
               className={`p-3.5 rounded-2xl border-2 flex flex-col sm:flex-row items-center justify-between gap-2.5 transition ${
                 isVerified
-                  ? 'bg-[#ECFDF5] border-[#4CAF82]'
-                  : 'bg-[#F7F4FF] border-[#DDD1FF]'
+                  ? 'bg-emerald-950/45 border-emerald-400/60'
+                  : 'bg-[#1a0a39]/90 border-purple-400/35'
               }`}
             >
               <div className="flex flex-col text-center sm:text-left">
-                <span className="text-label text-[#0369A1]">{t.label}</span>
-                <span className="font-display text-base sm:text-lg text-[#30264A]">
+                <span className="text-label text-cyan-300">{t.label}</span>
+                <span className="font-display text-base sm:text-lg text-white">
                   {t.exprLeft} &nbsp;?&nbsp; {t.exprRight}
                 </span>
                 {isEvaluated && (
-                  <span className="text-[14px] font-extrabold text-[#B45309] mt-0.5">
+                  <span className="text-[14px] font-extrabold text-amber-300 mt-0.5">
                     {formatRoster(t.leftVal)} vs {formatRoster(t.rightVal)}
                   </span>
                 )}
@@ -480,7 +480,7 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
               {!isEvaluated ? (
                 <button
                   onClick={() => evaluateTest(t.id)}
-                  className="btn-gold min-h-[40px] px-4 py-1.5 text-[14.5px] shrink-0"
+                  className="min-h-[40px] bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-display text-[14.5px] px-4 py-1.5 rounded-xl cursor-pointer transition shrink-0"
                 >
                   ⚡ Evaluate Both
                 </button>
@@ -490,15 +490,15 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
                     onClick={() => chooseVerdict(t, 'equal')}
                     className={`min-h-[40px] px-3.5 py-1.5 rounded-xl font-display text-[14px] cursor-pointer border ${
                       isVerified
-                        ? 'bg-[#4CAF82] text-white border-[#21734E]'
-                        : 'bg-white hover:bg-[#ECFDF5] text-[#30264A] border-[#CBB9F8]'
+                        ? 'bg-emerald-600 text-white border-emerald-300'
+                        : 'bg-white/10 hover:bg-emerald-600/70 text-white border-white/25'
                     }`}
                   >
                     Always Equal (=)
                   </button>
                   <button
                     onClick={() => chooseVerdict(t, 'diff')}
-                    className="min-h-[40px] px-3.5 py-1.5 rounded-xl font-display text-[14px] cursor-pointer bg-white hover:bg-[#FEF2F2] text-[#30264A] border border-[#CBB9F8]"
+                    className="min-h-[40px] px-3.5 py-1.5 rounded-xl font-display text-[14px] cursor-pointer bg-white/10 hover:bg-rose-600/70 text-white border border-white/25"
                   >
                     Different (≠)
                   </button>
@@ -516,24 +516,24 @@ export function Station2Discovery({ actIdx, muted, onCompleteActivity }) {
             setShowHint2C(next);
             if (next && !muted) narrateHint(cfg.hint, true);
           }}
-          className="min-h-[40px] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[#30264A] font-display text-[14.5px] px-4 py-1.5 rounded-xl cursor-pointer"
+          className="min-h-[40px] bg-purple-900/80 hover:bg-purple-800 border border-purple-400/50 text-purple-100 font-display text-[14.5px] px-4 py-1.5 rounded-xl cursor-pointer"
         >
           💡 Hint
         </button>
       </div>
 
       {showHint2C && (
-        <div className="p-3 bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
+        <div className="p-3 bg-amber-950/90 border border-amber-400/50 text-amber-200 rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
           <span>💡 {cfg.hint}</span>
           <QuestionReplayButton muted={muted} label="" onReplay={() => narrateHint(cfg.hint, true)} />
         </div>
       )}
       {feedback2C && (
         <div
-          className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-800 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
+          className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-900 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
             feedback2C.ok
-              ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
-              : 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
+              ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/60'
+              : 'bg-rose-950/90 text-rose-300 border-rose-400/60'
           }`}
         >
           <span className="flex-1">{feedback2C.msg}</span>

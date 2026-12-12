@@ -36,31 +36,33 @@ export function StoryPhase({ muted, onDone, onSlideChange }) {
     <PhaseShell>
       <div className="w-full max-w-5xl glass-card grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center fade-in-up z-20 my-auto">
         {/* Left Column: Consistent 1:1 Story Illustration */}
-        <div className="relative rounded-2xl overflow-hidden shadow-soft border-2 border-[#DDD1FF] aspect-square max-h-[340px] sm:max-h-[400px] w-full bg-[#EDE5FF] flex items-center justify-center mx-auto">
+        <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/20 aspect-square max-h-[360px] sm:max-h-[410px] w-full bg-black/35 flex items-center justify-center mx-auto">
           <img
             src={slide.image}
             alt={slide.title}
-            className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
+            className="w-full h-full object-cover rounded-3xl hover:scale-[1.03] transition-transform duration-500"
           />
         </div>
 
         {/* Right Column: Narrative, Key Rule Pill & Mascot */}
         <div className="flex flex-col items-start text-left justify-center gap-3.5 sm:gap-4">
           <div className="flex items-center gap-2.5">
-            <span className="w-14 h-1.5 rounded-full bg-[#EA7A35]" />
-            <span className="text-supporting text-[#B45309] font-800">
-              Story Chapter {slideIdx + 1} of {STORY_SLIDES.length}
+            <span className="w-16 h-1.5 rounded-full bg-orange-400 shadow-[0_0_12px_rgba(251,146,60,0.75)]" />
+            <span className="text-supporting text-orange-300 font-800">
+              Chapter {slideIdx + 1} of {STORY_SLIDES.length}
             </span>
           </div>
 
-          <h2 className="text-section-heading text-[#30264A]">{slide.title}</h2>
+          <h2 className="text-section-heading text-amber-400 drop-shadow-md">
+            {slide.title}
+          </h2>
 
-          <p className="text-body text-[16px] sm:text-[18px] text-[#30264A] leading-relaxed">
+          <p className="text-body text-[16px] sm:text-[18px] text-slate-100 leading-relaxed drop-shadow-sm">
             {slide.body}
           </p>
 
-          {/* Key Idea Highlight Pill */}
-          <div className="w-full bg-[#FFFBEB] border border-[#F4C95D] rounded-2xl px-4 sm:px-5 py-3 text-center text-[#30264A] font-display text-[15px] sm:text-[17px] flex items-center justify-center gap-2 shadow-sm">
+          {/* Pull-Quote Sparkle Pill */}
+          <div className="w-full bg-[#23164e] border-2 border-amber-400/60 rounded-2xl px-4 sm:px-5 py-3 text-center text-amber-300 font-display text-[15px] sm:text-[17px] flex items-center justify-center gap-2.5 shadow-lg">
             <span className="shrink-0">✨</span>
             <span className="leading-snug">&ldquo;{slide.quote}&rdquo;</span>
             <span className="shrink-0">✨</span>
@@ -75,32 +77,32 @@ export function StoryPhase({ muted, onDone, onSlideChange }) {
         <button
           onClick={goPrev}
           disabled={slideIdx === 0}
-          className="btn-secondary px-5 sm:px-7 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="btn-secondary px-6 sm:px-8 disabled:opacity-35 disabled:cursor-not-allowed"
         >
           ← Back
         </button>
 
-        {/* Slide Dots */}
+        {/* Dots Indicator */}
         <div className="flex items-center gap-0.5 sm:gap-1">
           {STORY_SLIDES.map((_, i) => (
             <button
               key={i}
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => setSlideIdx(i)}
-              className="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer hover:bg-[#EDE5FF]/70 transition"
+              className="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer hover:bg-white/10 transition"
             >
               <span
                 className={`block rounded-full transition-all ${
                   i === slideIdx
-                    ? 'w-3.5 h-3.5 bg-[#7953C7] ring-4 ring-[#DDD1FF]'
-                    : 'w-2.5 h-2.5 bg-[#CBB9F8]'
+                    ? 'w-4 h-4 bg-amber-400 shadow-[0_0_14px_rgba(250,204,21,0.9)]'
+                    : 'w-3 h-3 bg-white/30'
                 }`}
               />
             </button>
           ))}
         </div>
 
-        <button onClick={goNext} className="btn-gold px-6 sm:px-8">
+        <button onClick={goNext} className="btn-gold px-7 sm:px-9 shadow-[0_0_30px_rgba(250,204,21,0.65)]">
           <span>{slideIdx === STORY_SLIDES.length - 1 ? 'Enter Lab 🧪' : 'Next'}</span>
           <span>→</span>
         </button>

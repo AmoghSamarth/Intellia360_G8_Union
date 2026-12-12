@@ -73,38 +73,38 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
 
         {/* Score Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
-          <div className="surface-panel p-3.5 sm:p-4 flex flex-col items-center text-center shadow-sm">
+          <div className="bg-[#23164e]/95 border-2 border-purple-400/35 rounded-2xl p-3.5 sm:p-4 flex flex-col items-center text-center shadow-lg">
             <span className="text-2xl">✨</span>
-            <span className="text-number text-[#7953C7] mt-0.5">{xp}</span>
+            <span className="text-number text-amber-400 mt-0.5">{xp}</span>
             <span className="text-label mt-0.5">Total XP</span>
           </div>
 
-          <div className="surface-panel p-3.5 sm:p-4 flex flex-col items-center text-center shadow-sm">
+          <div className="bg-[#23164e]/95 border-2 border-purple-400/35 rounded-2xl p-3.5 sm:p-4 flex flex-col items-center text-center shadow-lg">
             <span className="text-2xl">⭐</span>
-            <span className="text-number text-[#D97706] mt-0.5">{stars} / 30</span>
+            <span className="text-number text-amber-400 mt-0.5">{stars} / 30</span>
             <span className="text-label mt-0.5">Stars Earned</span>
           </div>
 
-          <div className="surface-panel p-3.5 sm:p-4 flex flex-col items-center text-center shadow-sm">
+          <div className="bg-[#23164e]/95 border-2 border-purple-400/35 rounded-2xl p-3.5 sm:p-4 flex flex-col items-center text-center shadow-lg">
             <span className="text-2xl">🔥</span>
-            <span className="text-number text-[#21734E] mt-0.5">{bestStreak}</span>
+            <span className="text-number text-amber-400 mt-0.5">{bestStreak}</span>
             <span className="text-label mt-0.5">Best World Stars</span>
           </div>
         </div>
 
         {/* World Results Strip */}
         <div className="w-full flex flex-col items-center gap-2">
-          <span className="text-label text-[#7953C7]">World Results Overview</span>
+          <span className="text-label text-amber-300">World Results Overview</span>
           <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2 w-full">
             {PRACTICE_WORLDS.map((w, idx) => {
               const res = worldResults[idx];
               return (
                 <div
                   key={w.id}
-                  className="bg-white border border-[#DDD1FF] rounded-xl p-2 flex flex-col items-center justify-between text-center shadow-sm"
+                  className="bg-[#1d0f49]/85 border border-purple-400/35 rounded-xl p-2 flex flex-col items-center justify-between text-center"
                 >
-                  <span className="text-[13.5px] font-800 text-[#665B7D]">W{idx + 1}</span>
-                  <span className="text-sm font-900 text-[#D97706]">
+                  <span className="text-[13px] font-black text-slate-200">W{idx + 1}</span>
+                  <span className="text-sm font-900 text-amber-400">
                     {res != null && res > 0 ? `${res}★` : '—'}
                   </span>
                 </div>
@@ -115,21 +115,23 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
 
         {/* Key Takeaways + Quick Recap */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full">
-          {/* Key Takeaways */}
-          <div className="surface-panel p-4 sm:p-5 text-left flex flex-col gap-2.5">
-            <h3 className="text-card-heading text-[#5F3BB0]">Key Takeaways</h3>
+          <div className="bg-[#180c3b]/95 border border-purple-400/35 rounded-2xl p-4 sm:p-5 text-left flex flex-col gap-2.5">
+            <h3 className="text-card-heading text-cyan-300">Key Takeaways</h3>
             {KEY_TAKEAWAYS.map((tip, i) => (
-              <div key={i} className="text-[15px] sm:text-base font-bold text-[#30264A] flex items-start gap-2 leading-relaxed">
-                <span className="text-[#7953C7] shrink-0">✦</span>
+              <div
+                key={i}
+                className="text-[15px] sm:text-base font-extrabold text-slate-100 flex items-start gap-2 leading-relaxed"
+              >
+                <span className="text-amber-400 shrink-0">✦</span>
                 <span>{tip}</span>
               </div>
             ))}
           </div>
 
           {/* 5 Interactive Recap Questions */}
-          <div className="bg-white border border-[#DDD1FF] rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between gap-3 shadow-sm">
+          <div className="bg-[#180c3b]/95 border border-purple-400/35 rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-label text-[#21734E]">
+              <span className="text-label text-emerald-300">
                 Quick Recap ({recapSolvedCount}/5 Correct)
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -144,7 +146,7 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
                       narrateHint(REFLECT_HINTS[reflectHintLevel - 1], true);
                     }
                   }}
-                  className="min-h-[34px] px-3 py-1 rounded-full bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[13px] font-800 text-[#30264A] cursor-pointer transition"
+                  className="min-h-[34px] px-3 py-1 rounded-full bg-purple-900/75 hover:bg-purple-800 border border-purple-400/45 text-[13px] font-black text-purple-100 cursor-pointer"
                 >
                   💡{' '}
                   {reflectHintLevel === 0
@@ -167,12 +169,12 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
                       hasInteractedRecapRef.current = true;
                       setRecapIdx(idx);
                     }}
-                    className={`w-8 h-8 rounded-full text-xs font-900 cursor-pointer transition border ${
+                    className={`w-8 h-8 rounded-full text-xs font-black cursor-pointer transition ${
                       idx === recapIdx
-                        ? 'bg-[#7953C7] text-white border-[#5F3BB0]'
+                        ? 'bg-amber-400 text-slate-950'
                         : recapAnswers[rq.id] === rq.correctIndex
-                          ? 'bg-[#4CAF82] text-white border-[#21734E]'
-                          : 'bg-[#F7F4FF] text-[#665B7D] border-[#DDD1FF]'
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-white/10 text-slate-200'
                     }`}
                   >
                     {idx + 1}
@@ -181,7 +183,7 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
               </div>
             </div>
 
-            <p className="text-body text-[16px] sm:text-[17px] text-[#30264A] font-800 leading-snug">
+            <p className="text-body text-[16px] sm:text-[17px] text-white font-extrabold leading-snug">
               {activeRecap.question}
             </p>
 
@@ -207,10 +209,10 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
                     }}
                     className={`min-h-[42px] px-3.5 py-1.5 rounded-xl text-[14.5px] font-extrabold cursor-pointer transition border ${
                       chosen === activeRecap.correctIndex && isRight
-                        ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+                        ? 'bg-emerald-600 text-white border-emerald-300'
                         : isThis
-                          ? 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
-                          : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF] hover:border-[#7953C7]'
+                          ? 'bg-rose-600 text-white border-rose-300'
+                          : 'bg-white/10 text-slate-100 border-white/20 hover:border-cyan-300'
                     }`}
                   >
                     {opt}
@@ -220,7 +222,7 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
             </div>
 
             {reflectHintLevel > 0 && (
-              <div className="flex items-center justify-between gap-2 text-[14px] font-bold text-[#30264A] bg-[#FFFBEB] border border-[#F4C95D] px-3 py-2 rounded-xl">
+              <div className="flex items-center justify-between gap-2 text-[14px] font-bold text-amber-200 bg-amber-950/65 border border-amber-400/40 px-3 py-2 rounded-xl">
                 <span>💡 {REFLECT_HINTS[reflectHintLevel - 1]}</span>
                 <QuestionReplayButton
                   muted={muted}
@@ -234,8 +236,8 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
               <div
                 className={`flex items-center justify-between gap-2 text-[14px] font-extrabold px-3 py-2 rounded-xl border ${
                   recapAnswers[activeRecap.id] === activeRecap.correctIndex
-                    ? 'bg-[#ECFDF5] border-[#4CAF82] text-[#21734E]'
-                    : 'bg-[#FEF2F2] border-[#E87575] text-[#B53B3B]'
+                    ? 'bg-emerald-950/75 border-emerald-400/50 text-emerald-200'
+                    : 'bg-rose-950/75 border-rose-400/50 text-rose-200'
                 }`}
               >
                 <span>
@@ -264,15 +266,15 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
 
         {/* Confidence Check-In */}
         <div className="w-full flex flex-wrap items-center justify-center gap-2.5">
-          <span className="text-label text-[#30264A] mr-1">Confidence Check-In:</span>
+          <span className="text-label text-slate-200 mr-1">Confidence Check-In:</span>
           {CONFIDENCE_LEVELS.map((lvl) => (
             <button
               key={lvl.id}
               onClick={() => setConfidence(lvl.id)}
-              className={`min-h-[42px] px-4 py-1.5 rounded-full font-display text-[14.5px] sm:text-[15.5px] cursor-pointer transition border ${
+              className={`min-h-[42px] px-4 py-1.5 rounded-full font-display text-[14.5px] sm:text-[15.5px] cursor-pointer transition border-2 ${
                 confidence === lvl.id
-                  ? 'bg-[#7953C7] text-white border-[#5F3BB0] shadow-sm'
-                  : 'bg-white text-[#30264A] border-[#DDD1FF] hover:border-[#7953C7]'
+                  ? 'bg-amber-400 text-slate-950 border-white shadow-md scale-105'
+                  : 'bg-[#1a0a39] text-slate-100 border-purple-400/35 hover:border-amber-300'
               }`}
             >
               {lvl.emoji} {lvl.label}
@@ -282,12 +284,12 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
 
         {/* Written Reflection Box */}
         <div className="w-full flex flex-col sm:flex-row items-start gap-3">
-          <div className="w-12 h-12 rounded-full bg-[#F4C95D] border-2 border-[#D9A226] flex items-center justify-center text-2xl shadow-sm shrink-0">
+          <div className="w-12 h-12 rounded-full bg-[#241257] border-2 border-cyan-400 flex items-center justify-center text-2xl shadow-lg shrink-0">
             🤖
           </div>
           <div className="flex-1 flex flex-col text-left w-full">
             <div className="flex items-start justify-between gap-2 mb-2">
-              <h3 className="text-body text-[16px] sm:text-[17px] text-[#30264A] font-800 leading-snug">
+              <h3 className="text-body text-[16px] sm:text-[17px] text-white font-800 leading-snug">
                 {reflectionPromptText}
               </h3>
               <QuestionReplayButton
@@ -295,15 +297,15 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
                 onReplay={() => narrateQuestion('reflect_prompt', reflectionPromptText, true)}
               />
             </div>
-            <div className="w-full bg-white border-2 border-[#CBB9F8] focus-within:border-[#7953C7] rounded-2xl p-3.5 flex flex-col shadow-sm">
+            <div className="w-full bg-[#11072d] border-2 border-purple-400/45 focus-within:border-amber-400 rounded-2xl p-3.5 flex flex-col shadow-inner">
               <textarea
                 rows="3"
                 value={reflectionText}
                 onChange={(e) => setReflectionText(e.target.value)}
                 placeholder="Dear SetBot, the union A ∪ B means... For example, if..."
-                className="w-full bg-transparent text-[15px] sm:text-base font-bold text-[#30264A] placeholder-[#665B7D]/70 outline-none resize-y font-body"
+                className="w-full bg-transparent text-[15px] sm:text-base font-extrabold text-white placeholder-slate-400 outline-none resize-y font-body"
               />
-              <div className="text-supporting text-[13.5px] text-right mt-1.5">
+              <div className="text-supporting text-[13.5px] text-slate-300 text-right mt-1.5">
                 {charCount} / {minLength} min characters {!confidence ? '· Select confidence above' : ''}
               </div>
             </div>
@@ -313,7 +315,7 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
         <button
           disabled={!canComplete}
           onClick={handleSubmit}
-          className="btn-gold px-8 py-3 disabled:opacity-45 disabled:cursor-not-allowed"
+          className="btn-gold px-8 py-3 shadow-[0_0_25px_rgba(250,204,21,0.6)] disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <span>Complete Lesson! 🎉</span>
         </button>
@@ -338,33 +340,33 @@ export function CelebrationScreen({ xp, stars, confidence, onRestart }) {
       <BgSymbols />
 
       <div className="w-full max-w-md glass-card items-center text-center fade-in-up z-30 my-auto gap-4">
-        <span className="text-5xl">🎓🏆</span>
+        <span className="text-5xl animate-bounce">🎓🏆</span>
 
-        <div className="bg-[#EDE5FF] border border-[#CBB9F8] text-[#5F3BB0] text-sm font-extrabold px-4 py-1 rounded-full">
+        <div className="bg-[#23164e] border border-amber-400/45 text-amber-300 text-sm font-bold px-4 py-1 rounded-full">
           Grade 8 Math Mastered!
         </div>
 
         <h1 className="text-main-heading">Union Quest Complete!</h1>
 
-        <p className="text-body text-[#665B7D] leading-relaxed">
+        <p className="text-body text-slate-200 leading-relaxed">
           Congratulations! You&apos;ve mastered set notation, Venn diagrams, union laws (A ∪ B = B ∪ A, A ∪ Ø = A), and combining rosters without double-counting!
         </p>
 
         {confObj && (
-          <div className="px-4 py-1.5 rounded-full bg-[#ECFDF5] border border-[#4CAF82] text-sm font-extrabold text-[#21734E]">
+          <div className="px-4 py-1.5 rounded-full bg-purple-900/65 border border-purple-400/45 text-sm font-extrabold text-purple-100">
             Self-Check: {confObj.emoji} {confObj.label}
           </div>
         )}
 
-        <div className="w-full surface-panel p-4 flex justify-around items-center">
+        <div className="w-full bg-[#1a0a39] border border-white/15 rounded-2xl p-4 flex justify-around items-center">
           <div className="flex flex-col items-center">
-            <span className="text-number text-[#7953C7] text-2xl">{xp} XP</span>
-            <span className="text-supporting text-sm">Total Score</span>
+            <span className="text-amber-400 font-display text-2xl">{xp} XP</span>
+            <span className="text-slate-300 text-sm">Total Score</span>
           </div>
-          <div className="h-10 w-px bg-[#DDD1FF]" />
+          <div className="h-10 w-px bg-white/15" />
           <div className="flex flex-col items-center">
-            <span className="text-number text-[#D97706] text-2xl">{stars} ⭐</span>
-            <span className="text-supporting text-sm">Stars Earned</span>
+            <span className="text-amber-300 font-display text-2xl">{stars} ⭐</span>
+            <span className="text-slate-300 text-sm">Stars Earned</span>
           </div>
         </div>
 
