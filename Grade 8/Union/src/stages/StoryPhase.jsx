@@ -5,9 +5,19 @@ import { STORY_SLIDES } from '../data/storyData.js';
 import { AUDIO_MAP } from '../data/audioMap.js';
 import { narrate, stopNarration } from '../audio.js';
 
-export function StoryPhase({ muted, onDone, onSlideChange }) {
+export function StoryPhase({ muted, viewedSlides: propViewedSlides, onViewSlide, onDone, onSlideChange }) {
   const [slideIdx, setSlideIdx] = useState(0);
+  const [localViewed, setLocalViewed] = useState([0]);
   const slide = STORY_SLIDES[slideIdx];
+  const viewedSlides = propViewedSlides || localViewed;
+
+  useEffect(() => {
+    if (onViewSlide) {
+      onViewSlide(slideIdx);
+    } else {
+      setLocalViewed((prev) => (prev.includes(slideIdx) ? prev : [...prev, slideIdx]));
+    }
+  }, [slideIdx, onViewSlide]);
 
   useEffect(() => {
     if (onSlideChange) {
@@ -83,23 +93,35 @@ export function StoryPhase({ muted, onDone, onSlideChange }) {
         </button>
 
         {/* Dots Indicator */}
-        <div className="flex items-center gap-0.5 sm:gap-1">
-          {STORY_SLIDES.map((_, i) => (
-            <button
-              key={i}
-              aria-label={`Go to slide ${i + 1}`}
-              onClick={() => setSlideIdx(i)}
-              className="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer hover:bg-white/10 transition"
-            >
-              <span
-                className={`block rounded-full transition-all ${
-                  i === slideIdx
-                    ? 'w-4 h-4 bg-amber-400 shadow-[0_0_14px_rgba(250,204,21,0.9)]'
-                    : 'w-3 h-3 bg-white/30'
-                }`}
-              />
-            </button>
-          ))}
+        <div className="flex flex-col items-center gap-1">
+          <div className="flex items-center gap-0.5 sm:gap-1">
+            {STORY_SLIDES.map((_, i) => {
+              const seen = viewedSlides.includes(i);
+              return (
+                <button
+                  key={i}
+                  aria-label={`Go to slide ${i + 1}`}
+                  onClick={() => setSlideIdx(i)}
+                  className="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer hover:bg-white/10 transition"
+                >
+                  <span
+                    className={`block rounded-full transition-all ${
+                      i === slideIdx
+                        ? 'w-4 h-4 bg-amber-400 shadow-[0_0_14px_rgba(250,204,21,0.9)]'
+                        : seen
+                          ? 'w-3 h-3 bg-purple-300/80'
+                          : 'w-3 h-3 bg-white/30'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+          {viewedSlides.length < STORY_SLIDES.length && slideIdx === STORY_SLIDES.length - 1 && (
+            <span className="text-xs font-bold text-amber-200">
+              Viewed {viewedSlides.length}/{STORY_SLIDES.length} chapters — visit every chapter for the Story checkmark
+            </span>
+          )}
         </div>
 
         <button onClick={goNext} className="btn-gold px-7 sm:px-9 shadow-[0_0_30px_rgba(250,204,21,0.65)]">

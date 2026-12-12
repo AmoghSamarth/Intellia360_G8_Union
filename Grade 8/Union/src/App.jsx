@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   narrateAchievement,
   narrateCompletion,
@@ -13,32 +13,30 @@ import { StoryPhase } from './stages/StoryPhase.jsx';
 import { SimulatePhase } from './stages/SimulatePhase.jsx';
 import { PracticeQuiz, PracticeWorldSelect } from './stages/PracticePhase.jsx';
 import { CelebrationScreen, ReflectPhase } from './stages/ReflectPhase.jsx';
+import {
+  DEFAULT_PROGRESS,
+  clearProgress,
+  getSectionStatuses,
+  hasAnyProgress,
+  loadProgress,
+  saveProgress,
+} from './utils/progressManager.js';
 
 export function App() {
-  const [phase, setPhase] = useState('intro');
+  const [progress, setProgress] = useState(() => loadProgress());
   const [muted, setMutedState] = useState(false);
-  const [xp, setXp] = useState(0);
-  const [worldResults, setWorldResults] = useState(Array(10).fill(null));
-  const [activeWorld, setActiveWorld] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
-  const [done, setDone] = useState(false);
-  const [confidence, setConfidence] = useState(null);
   const [storySlideInfo, setStorySlideInfo] = useState(null);
-  const [visitedMax, setVisitedMax] = useState({
-    wonder: false,
-    story: false,
-    simulate: false,
-  });
 
-  const completed = {
-    wonder: visitedMax.wonder || !['intro', 'wonder'].includes(phase),
-    story: visitedMax.story || !['intro', 'wonder', 'story'].includes(phase),
-    simulate: visitedMax.simulate || !['intro', 'wonder', 'story', 'simulate'].includes(phase),
-    practice: worldResults.some((r) => r != null && r > 0),
-    reflect: done,
-  };
+  useEffect(() => {
+    saveProgress(progress);
+  }, [progress]);
 
+  const { phase, xp, bestStreak, activeWorld } = progress;
+  const worldResults = progress.practice.worldResults;
+  const done = Boolean(progress.reflect.submitted);
+  const sectionStatuses = getSectionStatuses(progress);
   const totalStars = worldResults.reduce((a, b) => a + (b || 0), 0);
+  const anyProgress = hasAnyProgress(progress);
 
   const toggleMute = () => {
     setMutedState((m) => {
@@ -47,64 +45,153 @@ export function App() {
     });
   };
 
-  const resetProgress = () => {
+  const resetProgress = useCallback(() => {
     stopNarration(true);
-    setXp(0);
-    setWorldResults(Array(10).fill(null));
-    setBestStreak(0);
-    setDone(false);
-    setConfidence(null);
+    clearProgress();
     setStorySlideInfo(null);
-    setActiveWorld(0);
-    setVisitedMax({ wonder: false, story: false, simulate: false });
-  };
+    setProgress(DEFAULT_PROGRESS());
+  }, []);
 
-  const reset = () => {
+  const reset = useCallback(() => {
     resetProgress();
-    setPhase('intro');
-  };
+  }, [resetProgress]);
 
-  const goPhase = (key) => {
+  const goPhase = useCallback((key) => {
     stopNarration();
-    setDone(false);
     if (key !== 'story') setStorySlideInfo(null);
-    if (key === 'practice') {
-      setPhase('practice-worlds');
-    } else {
-      setPhase(key);
-    }
-  };
-
-  const finishQuiz = (idx, starsEarned) => {
-    if (starsEarned != null) {
-      setWorldResults((prev) => {
-        const next = [...prev];
-        next[idx] = Math.max(next[idx] || 0, starsEarned);
-        return next;
-      });
-      setBestStreak((b) => Math.max(b, starsEarned));
-      if (starsEarned > 0 && !muted) {
-        if (idx === 9) {
-          narrateAchievement(CORE_FEEDBACK_MESSAGES.achievement_boss_victory, true);
-        } else {
-          narrateCompletion(CORE_FEEDBACK_MESSAGES.completion_world_completed, true);
-        }
+    setProgress((prev) => {
+      const targetPhase = key === 'practice' ? 'practice-worlds' : key;
+      const next = { ...prev, phase: targetPhase };
+      if (key === 'wonder' && !prev.wonder.started) {
+        next.wonder = { ...prev.wonder, started: true };
+      } else if (key === 'story' && !prev.story.started) {
+        next.story = { ...prev.story, started: true };
+      } else if (key === 'simulate' && !prev.simulate.started) {
+        next.simulate = { ...prev.simulate, started: true };
+      } else if ((key === 'practice' || key === 'practice-worlds') && !prev.practice.started) {
+        next.practice = { ...prev.practice, started: true };
+      } else if (key === 'reflect') {
+        next.reflect = { ...prev.reflect, started: true };
       }
-    }
-    setPhase('practice-worlds');
-  };
+      return next;
+    });
+  }, []);
+
+  const handleWonderGuess = useCallback((questionId, optionIdx) => {
+    setProgress((prev) => ({
+      ...prev,
+      wonder: {
+        ...prev.wonder,
+        started: true,
+        guesses: { ...prev.wonder.guesses, [questionId]: optionIdx },
+      },
+    }));
+  }, []);
+
+  const handleViewStorySlide = useCallback((slideIndex) => {
+    setProgress((prev) => {
+      const alreadyViewed = prev.story.viewedSlides.includes(slideIndex);
+      if (alreadyViewed && prev.story.started) return prev;
+      return {
+        ...prev,
+        story: {
+          ...prev.story,
+          started: true,
+          viewedSlides: alreadyViewed
+            ? prev.story.viewedSlides
+            : [...prev.story.viewedSlides, slideIndex],
+        },
+      };
+    });
+  }, []);
+
+  const handleCompleteStory = useCallback(() => {
+    setStorySlideInfo(null);
+    setProgress((prev) => ({
+      ...prev,
+      phase: 'simulate',
+      story: {
+        ...prev.story,
+        started: true,
+        reachedEnd: true,
+      },
+      simulate: {
+        ...prev.simulate,
+        started: true,
+      },
+    }));
+  }, []);
+
+  const handleCompleteSimActivity = useCallback((actKey) => {
+    setProgress((prev) => {
+      if (prev.simulate.completedActivities[actKey]) return prev;
+      return {
+        ...prev,
+        simulate: {
+          ...prev.simulate,
+          started: true,
+          completedActivities: {
+            ...prev.simulate.completedActivities,
+            [actKey]: true,
+          },
+        },
+      };
+    });
+  }, []);
+
+  const finishQuiz = useCallback(
+    (idx, starsEarned) => {
+      if (starsEarned != null) {
+        setProgress((prev) => {
+          const nextWorlds = [...prev.practice.worldResults];
+          nextWorlds[idx] = Math.max(nextWorlds[idx] || 0, starsEarned);
+          return {
+            ...prev,
+            phase: 'practice-worlds',
+            bestStreak: Math.max(prev.bestStreak, starsEarned),
+            practice: {
+              ...prev.practice,
+              started: true,
+              worldResults: nextWorlds,
+            },
+          };
+        });
+        if (starsEarned > 0 && !muted) {
+          if (idx === 9) {
+            narrateAchievement(CORE_FEEDBACK_MESSAGES.achievement_boss_victory, true);
+          } else {
+            narrateCompletion(CORE_FEEDBACK_MESSAGES.completion_world_completed, true);
+          }
+        }
+      } else {
+        setProgress((prev) => ({
+          ...prev,
+          phase: 'practice-worlds',
+        }));
+      }
+    },
+    [muted]
+  );
+
+  const handleUpdateReflect = useCallback((updater) => {
+    setProgress((prev) => ({
+      ...prev,
+      reflect: typeof updater === 'function' ? updater(prev.reflect) : { ...prev.reflect, ...updater },
+    }));
+  }, []);
 
   return (
     <div className="app-container min-h-screen w-full">
       {phase !== 'intro' && (
         <TopNav
           phase={phase === 'practice-quiz' || phase === 'practice-worlds' ? 'practice' : phase}
-          completed={completed}
+          sectionStatuses={sectionStatuses}
           muted={muted}
           onToggleMute={toggleMute}
           onHome={() => {
-            resetProgress();
-            setPhase('intro');
+            stopNarration();
+            setStorySlideInfo(null);
+            setProgress((prev) => ({ ...prev, phase: 'intro' }));
           }}
           onGoPhase={goPhase}
           slideInfo={phase === 'story' ? storySlideInfo : null}
@@ -122,53 +209,52 @@ export function App() {
       >
         {phase === 'intro' && (
           <IntroModal
-            onBegin={() => {
-              resetProgress();
-              setPhase('wonder');
-            }}
+            hasSavedProgress={anyProgress}
+            onBegin={() => goPhase('wonder')}
+            onReset={resetProgress}
           />
         )}
 
         {phase === 'wonder' && (
           <WonderPhase
             muted={muted}
-            onNext={() => {
-              setVisitedMax((v) => ({ ...v, wonder: true }));
-              setPhase('story');
-            }}
+            guesses={progress.wonder.guesses}
+            onSelectGuess={handleWonderGuess}
+            onNext={() => goPhase('story')}
           />
         )}
 
         {phase === 'story' && (
           <StoryPhase
             muted={muted}
+            viewedSlides={progress.story.viewedSlides}
+            onViewSlide={handleViewStorySlide}
             onSlideChange={(current, total) => setStorySlideInfo({ current, total })}
-            onDone={() => {
-              setVisitedMax((v) => ({ ...v, story: true }));
-              setStorySlideInfo(null);
-              setPhase('simulate');
-            }}
+            onDone={handleCompleteStory}
           />
         )}
 
         {phase === 'simulate' && (
           <SimulatePhase
             muted={muted}
-            onNext={() => {
-              setVisitedMax((v) => ({ ...v, simulate: true }));
-              setPhase('practice-worlds');
-            }}
+            completedActivities={progress.simulate.completedActivities}
+            onCompleteActivity={handleCompleteSimActivity}
+            onNext={() => goPhase('practice-worlds')}
           />
         )}
 
-        {phase === 'practice-worlds' && !done && (
+        {phase === 'practice-worlds' && (
           <PracticeWorldSelect
             worldResults={worldResults}
-            onPlay={(i) => {
-              setActiveWorld(i);
-              setPhase('practice-quiz');
-            }}
-            onGoReflect={() => setPhase('reflect')}
+            onPlay={(i) =>
+              setProgress((prev) => ({
+                ...prev,
+                activeWorld: i,
+                phase: 'practice-quiz',
+                practice: { ...prev.practice, started: true },
+              }))
+            }
+            onGoReflect={() => goPhase('reflect')}
           />
         )}
 
@@ -176,7 +262,7 @@ export function App() {
           <PracticeQuiz
             worldIndex={activeWorld}
             muted={muted}
-            addXp={(n) => setXp((x) => x + n)}
+            addXp={(n) => setProgress((prev) => ({ ...prev, xp: prev.xp + n }))}
             onFinish={finishQuiz}
           />
         )}
@@ -187,19 +273,28 @@ export function App() {
             stars={totalStars}
             bestStreak={bestStreak}
             worldResults={worldResults}
+            reflectState={progress.reflect}
+            onUpdateReflect={handleUpdateReflect}
             muted={muted}
-            onComplete={(conf) => {
-              setConfidence(conf);
-              setDone(true);
-            }}
+            onComplete={(conf) =>
+              setProgress((prev) => ({
+                ...prev,
+                reflect: {
+                  ...prev.reflect,
+                  started: true,
+                  confidence: conf,
+                  submitted: true,
+                },
+              }))
+            }
           />
         )}
 
-        {done && (
+        {phase === 'reflect' && done && (
           <CelebrationScreen
             xp={xp}
             stars={totalStars}
-            confidence={confidence}
+            confidence={progress.reflect.confidence}
             onRestart={reset}
           />
         )}

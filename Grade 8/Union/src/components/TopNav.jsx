@@ -41,7 +41,7 @@ export function BgSymbols() {
 
 export function TopNav({
   phase,
-  completed = {},
+  sectionStatuses = {},
   muted,
   onToggleMute,
   onHome,
@@ -79,8 +79,39 @@ export function TopNav({
           className="pointer-events-auto bg-[#1b0e43]/92 border border-white/22 rounded-full px-1 sm:px-2.5 py-0.5 sm:py-1.5 shadow-2xl backdrop-blur-md flex items-center gap-0.5 sm:gap-1.5 shrink-0"
         >
           {phases.map((p, idx) => {
+            const status = sectionStatuses[p.key] || 'not_started';
             const isActive = phase === p.key;
-            const isDone = Boolean(completed[p.key]) && !isActive;
+            const isCompleted = status === 'completed';
+            const isInProgress = status === 'in_progress';
+
+            let pillStyle =
+              'bg-transparent text-slate-300 hover:text-white border border-transparent hover:border-white/15';
+            if (isActive) {
+              pillStyle =
+                'bg-[#401f99] text-white border-2 border-white shadow-[0_0_16px_rgba(255,255,255,0.4)] scale-[1.03]';
+            } else if (isCompleted) {
+              pillStyle =
+                'bg-emerald-950/60 text-emerald-200 border border-emerald-400/50 hover:border-emerald-300';
+            } else if (isInProgress) {
+              pillStyle =
+                'bg-[#2b1768]/85 text-purple-100 border border-purple-300/45 hover:border-purple-200';
+            }
+
+            let badgeStyle = 'bg-white/15 text-slate-200';
+            if (isCompleted) {
+              badgeStyle = 'bg-emerald-500 text-slate-950 shadow-sm';
+            } else if (isActive) {
+              badgeStyle = 'bg-amber-400 text-slate-950 shadow-sm';
+            } else if (isInProgress) {
+              badgeStyle = 'bg-purple-400/30 text-amber-200 border border-amber-300/60';
+            }
+
+            const statusLabel =
+              isCompleted
+                ? `${p.label} (Completed)`
+                : isInProgress
+                  ? `${p.label} (In Progress)`
+                  : `${p.label} (Not Started)`;
 
             return (
               <React.Fragment key={p.key}>
@@ -90,30 +121,33 @@ export function TopNav({
 
                 <button
                   onClick={() => onGoPhase(p.key)}
-                  title={p.label}
-                  aria-label={p.label}
-                  className={`min-w-[26px] min-h-[28px] sm:min-h-[36px] px-1 sm:px-2.5 py-1 rounded-full font-display text-[13px] sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer shrink-0 ${
-                    isActive
-                      ? 'bg-[#401f99] text-white border-2 border-white shadow-[0_0_16px_rgba(255,255,255,0.4)] scale-[1.03]'
-                      : isDone
-                        ? 'bg-emerald-950/60 text-emerald-200 border border-emerald-400/45 hover:border-emerald-300'
-                        : 'bg-transparent text-slate-300 hover:text-white border border-transparent hover:border-white/15'
-                  }`}
+                  title={statusLabel}
+                  aria-label={statusLabel}
+                  data-status={status}
+                  data-active={isActive ? 'true' : 'false'}
+                  className={`min-w-[26px] min-h-[28px] sm:min-h-[36px] px-1 sm:px-2.5 py-1 rounded-full font-display text-[13px] sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer shrink-0 relative ${pillStyle}`}
                 >
                   <span
-                    className={`hidden lg:flex w-5 h-5 rounded-full text-[11px] font-900 font-body items-center justify-center shrink-0 ${
-                      isActive
-                        ? 'bg-amber-400 text-slate-950 shadow-sm'
-                        : isDone
-                          ? 'bg-emerald-500 text-slate-950'
-                          : 'bg-white/15 text-slate-200'
-                    }`}
+                    className={`hidden lg:flex w-5 h-5 rounded-full text-[11px] font-900 font-body items-center justify-center shrink-0 ${badgeStyle}`}
                   >
-                    {isDone ? <Check className="w-3 h-3 stroke-[3]" /> : p.num}
+                    {isCompleted ? <Check className="w-3 h-3 stroke-[3]" /> : p.num}
                   </span>
 
                   <span className="text-xs sm:text-sm leading-none">{p.icon}</span>
                   <span className="hidden sm:inline tracking-tight">{p.label}</span>
+
+                  {/* Subtle mobile-visible status indicator without green tick unless truly completed */}
+                  {isCompleted && (
+                    <span className="lg:hidden w-3.5 h-3.5 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shrink-0">
+                      <Check className="w-2.5 h-2.5 stroke-[3.5]" />
+                    </span>
+                  )}
+                  {!isCompleted && isInProgress && (
+                    <span
+                      aria-hidden="true"
+                      className="lg:hidden w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"
+                    />
+                  )}
                 </button>
               </React.Fragment>
             );

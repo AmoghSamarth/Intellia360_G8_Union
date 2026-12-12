@@ -19,13 +19,47 @@ import {
   stopNarration,
 } from '../audio.js';
 
-export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onComplete }) {
-  const [reflectionText, setReflectionText] = useState('');
-  const [confidence, setConfidence] = useState(null);
+export function ReflectPhase({
+  xp,
+  stars,
+  bestStreak,
+  worldResults,
+  reflectState,
+  onUpdateReflect,
+  muted,
+  onComplete,
+}) {
+  const [localReflectionText, setLocalReflectionText] = useState('');
+  const [localConfidence, setLocalConfidence] = useState(null);
   const [recapIdx, setRecapIdx] = useState(0);
-  const [recapAnswers, setRecapAnswers] = useState({});
+  const [localRecapAnswers, setLocalRecapAnswers] = useState({});
   const [reflectHintLevel, setReflectHintLevel] = useState(0);
   const minLength = 15;
+
+  const reflectionText = reflectState ? reflectState.reflectionText : localReflectionText;
+  const confidence = reflectState ? reflectState.confidence : localConfidence;
+  const recapAnswers = reflectState ? reflectState.recapAnswers : localRecapAnswers;
+
+  const setReflectionText = (val) => {
+    if (onUpdateReflect) onUpdateReflect({ reflectionText: val });
+    else setLocalReflectionText(val);
+  };
+
+  const setConfidence = (val) => {
+    if (onUpdateReflect) onUpdateReflect({ confidence: val });
+    else setLocalConfidence(val);
+  };
+
+  const setRecapAnswer = (qId, oIdx) => {
+    if (onUpdateReflect) {
+      onUpdateReflect((prev) => ({
+        ...prev,
+        recapAnswers: { ...prev.recapAnswers, [qId]: oIdx },
+      }));
+    } else {
+      setLocalRecapAnswers((prev) => ({ ...prev, [qId]: oIdx }));
+    }
+  };
 
   const activeRecap = REFLECT_RECAP_QUESTIONS[recapIdx];
   const recapSolvedCount = REFLECT_RECAP_QUESTIONS.filter(
@@ -58,7 +92,8 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
   };
 
   const charCount = reflectionText.trim().length;
-  const canComplete = charCount >= minLength && Boolean(confidence);
+  const allRecapSolved = recapSolvedCount === REFLECT_RECAP_QUESTIONS.length;
+  const canComplete = allRecapSolved && charCount >= minLength && Boolean(confidence);
 
   return (
     <PhaseShell>
@@ -197,7 +232,7 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
                     key={oIdx}
                     onClick={() => {
                       if (recapAnswers[activeRecap.id] === oIdx) return;
-                      setRecapAnswers((prev) => ({ ...prev, [activeRecap.id]: oIdx }));
+                      setRecapAnswer(activeRecap.id, oIdx);
                       const ok = oIdx === activeRecap.correctIndex;
                       narrateFeedback({
                         feedbackText: ok
@@ -312,13 +347,20 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
           </div>
         </div>
 
-        <button
-          disabled={!canComplete}
-          onClick={handleSubmit}
-          className="btn-gold px-8 py-3 shadow-[0_0_25px_rgba(250,204,21,0.6)] disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          <span>Complete Lesson! 🎉</span>
-        </button>
+        <div className="flex flex-col items-center gap-2">
+          <button
+            disabled={!canComplete}
+            onClick={handleSubmit}
+            className="btn-gold px-8 py-3 shadow-[0_0_25px_rgba(250,204,21,0.6)] disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <span>Complete Lesson! 🎉</span>
+          </button>
+          {!canComplete && (
+            <span className="text-xs font-bold text-slate-300">
+              Complete Quick Recap ({recapSolvedCount}/5), select confidence, and write {minLength}+ chars to finish.
+            </span>
+          )}
+        </div>
       </div>
     </PhaseShell>
   );

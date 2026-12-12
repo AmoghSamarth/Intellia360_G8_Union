@@ -1,7 +1,7 @@
 import React from 'react';
 import { BgSymbols } from '../components/TopNav.jsx';
 
-export function IntroModal({ onBegin }) {
+export function IntroModal({ hasSavedProgress = false, onBegin, onReset }) {
   const journeySteps = [
     {
       icon: '🔮',
@@ -99,12 +99,24 @@ export function IntroModal({ onBegin }) {
         </div>
 
         {/* Begin CTA */}
-        <button
-          onClick={onBegin}
-          className="btn-gold text-lg sm:text-xl py-3 sm:py-3.5 px-9 sm:px-12 shadow-[0_0_32px_rgba(250,204,21,0.72)]"
-        >
-          🚀 Begin Your Journey!
-        </button>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button
+            onClick={onBegin}
+            className="btn-gold text-lg sm:text-xl py-3 sm:py-3.5 px-9 sm:px-12 shadow-[0_0_32px_rgba(250,204,21,0.72)]"
+          >
+            {hasSavedProgress ? '🚀 Continue Journey!' : '🚀 Begin Your Journey!'}
+          </button>
+
+          {hasSavedProgress && onReset && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="btn-secondary text-sm sm:text-base py-3 px-6"
+            >
+              🔄 Reset Progress
+            </button>
+          )}
+        </div>
 
         {/* 3 Bottom Feature Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">

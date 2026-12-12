@@ -25,12 +25,18 @@ const ACTIVITY_HEADERS = {
   3: [STATION_3_ACTIVITIES.act3A, STATION_3_ACTIVITIES.act3B, STATION_3_ACTIVITIES.act3C],
 };
 
-export function SimulatePhase({ muted, onNext }) {
+export function SimulatePhase({
+  muted,
+  completedActivities,
+  onCompleteActivity,
+  onNext,
+}) {
   const [station, setStation] = useState(1);
   const [actIdx, setActIdx] = useState(0);
-  const [completed, setCompleted] = useState({});
+  const [localCompleted, setLocalCompleted] = useState({});
   const [gateWarning, setGateWarning] = useState(null);
 
+  const completed = completedActivities || localCompleted;
   const currentKey = STATION_KEYS[station][actIdx];
   const currentHeader = ACTIVITY_HEADERS[station][actIdx];
 
@@ -52,7 +58,11 @@ export function SimulatePhase({ muted, onNext }) {
 
   const markComplete = (actKey) => {
     setGateWarning(null);
-    setCompleted((prev) => ({ ...prev, [actKey]: true }));
+    if (onCompleteActivity) {
+      onCompleteActivity(actKey);
+    } else {
+      setLocalCompleted((prev) => ({ ...prev, [actKey]: true }));
+    }
   };
 
   const handleSelectStation = (sNum) => {

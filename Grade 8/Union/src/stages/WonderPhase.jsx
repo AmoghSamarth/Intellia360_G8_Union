@@ -5,11 +5,12 @@ import { CORE_FEEDBACK_MESSAGES } from '../data/feedbackData.js';
 import { WONDER_QUESTIONS } from '../data/storyData.js';
 import { narrateFeedback, narrateHint, narrateQuestion, stopNarration } from '../audio.js';
 
-export function WonderPhase({ muted, onNext }) {
+export function WonderPhase({ muted, guesses: propGuesses, onSelectGuess, onNext }) {
   const [qIdx, setQIdx] = useState(0);
-  const [guesses, setGuesses] = useState({});
+  const [localGuesses, setLocalGuesses] = useState({});
   const [showHint, setShowHint] = useState(false);
 
+  const guesses = propGuesses || localGuesses;
   const current = WONDER_QUESTIONS[qIdx];
   const chosenOption = guesses[current.id];
   const isCorrectChoice = chosenOption != null && chosenOption === current.correctIdx;
@@ -22,7 +23,11 @@ export function WonderPhase({ muted, onNext }) {
 
   const handleSelectPrediction = (optIdx) => {
     if (chosenOption === optIdx) return;
-    setGuesses((prev) => ({ ...prev, [current.id]: optIdx }));
+    if (onSelectGuess) {
+      onSelectGuess(current.id, optIdx);
+    } else {
+      setLocalGuesses((prev) => ({ ...prev, [current.id]: optIdx }));
+    }
     const isRight = optIdx === current.correctIdx;
     narrateFeedback({
       feedbackText: isRight
