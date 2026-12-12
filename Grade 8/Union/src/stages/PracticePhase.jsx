@@ -276,7 +276,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
       setPopupState({
         type: 'incorrect',
         title: prefix ? "Time's Up!" : 'Not quite!',
-        text: `${prefix}${qData.explanation}`,
+        text: feedbackMsg,
         feedbackMsg,
         hint: qData.hint,
         hints: qData.hints,
@@ -287,7 +287,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
 
     const finishedAudio = await narrateFeedback({
       feedbackText: feedbackMsg,
-      explanationText: qData.explanation,
+      explanationText: isCorrect ? qData.explanation : null,
       bonusText: bonusMsg,
       category: isCorrect ? 'correct' : 'wrong',
       autoplay: !muted,
@@ -356,7 +356,7 @@ export function PracticeQuiz({ worldIndex, muted, addXp, onFinish }) {
             if (!popupState) return;
             narrateFeedback({
               feedbackText: popupState.feedbackMsg,
-              explanationText: qData.explanation,
+              explanationText: popupState.type === 'correct' ? qData.explanation : null,
               category: popupState.type === 'correct' ? 'correct' : 'wrong',
               autoplay: true,
             });

@@ -211,7 +211,7 @@ export function ReflectPhase({ xp, stars, bestStreak, worldResults, muted, onCom
                       });
                     }}
                     className={`px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition border ${
-                      chosen != null && isRight
+                      chosen === activeRecap.correctIndex && isRight
                         ? 'bg-emerald-600 text-white border-emerald-300'
                         : isThis
                           ? 'bg-rose-600 text-white border-rose-300'

@@ -11,6 +11,8 @@ export function WonderPhase({ muted, onNext }) {
   const current = WONDER_QUESTIONS[qIdx];
   const chosenOption = guesses[current.id];
 
+  const isCorrectChoice = chosenOption != null && chosenOption === current.correctIdx;
+
   useEffect(() => {
     narrateQuestion(current.id, current.question, !muted);
     return () => stopNarration();
@@ -24,7 +26,7 @@ export function WonderPhase({ muted, onNext }) {
       feedbackText: isRight
         ? CORE_FEEDBACK_MESSAGES.wonder_correct
         : CORE_FEEDBACK_MESSAGES.wonder_wrong,
-      explanationText: current.reflectionNote,
+      explanationText: isRight ? current.reflectionNote : null,
       category: isRight ? 'correct' : 'wrong',
       autoplay: !muted,
     });
@@ -50,7 +52,7 @@ export function WonderPhase({ muted, onNext }) {
         {/* 5 Curiosity Question Switcher */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-3 shrink-0">
           {WONDER_QUESTIONS.map((item, idx) => {
-            const answered = guesses[item.id] != null;
+            const answered = guesses[item.id] === item.correctIdx;
             const active = idx === qIdx;
             return (
               <button
@@ -93,11 +95,11 @@ export function WonderPhase({ muted, onNext }) {
               let chipClass =
                 'bg-[#14082c]/90 border border-purple-400/30 text-slate-200 hover:border-amber-300';
               if (chosenOption != null) {
-                if (isRight) {
+                if (isCorrectChoice && isRight) {
                   chipClass = 'bg-emerald-700/80 border-2 border-emerald-300 text-white';
-                } else if (isPicked) {
+                } else if (isPicked && !isRight) {
                   chipClass = 'bg-rose-800/80 border-2 border-rose-300 text-white';
-                } else {
+                } else if (isCorrectChoice) {
                   chipClass = 'bg-[#14082c]/50 border border-white/10 text-slate-400 opacity-60';
                 }
               }
@@ -114,19 +116,28 @@ export function WonderPhase({ muted, onNext }) {
           </div>
 
           {chosenOption != null && (
-            <div className="mt-3 px-4 py-2 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-extrabold fade-in-up flex items-center justify-between gap-2 w-full">
-              <span>💡 {current.reflectionNote}</span>
+            <div
+              className={`mt-3 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold fade-in-up flex items-center justify-between gap-2 w-full ${
+                isCorrectChoice
+                  ? 'bg-emerald-500/15 border border-emerald-400/50 text-emerald-200'
+                  : 'bg-rose-500/15 border border-rose-400/50 text-rose-200'
+              }`}
+            >
+              <span className="text-left">
+                {isCorrectChoice
+                  ? `✅ ${CORE_FEEDBACK_MESSAGES.wonder_correct} 💡 ${current.reflectionNote}`
+                  : `⚠ ${CORE_FEEDBACK_MESSAGES.wonder_wrong}`}
+              </span>
               <QuestionReplayButton
                 muted={muted}
                 label=""
                 onReplay={() =>
                   narrateFeedback({
-                    feedbackText:
-                      chosenOption === current.correctIdx
-                        ? CORE_FEEDBACK_MESSAGES.wonder_correct
-                        : CORE_FEEDBACK_MESSAGES.wonder_wrong,
-                    explanationText: current.reflectionNote,
-                    category: chosenOption === current.correctIdx ? 'correct' : 'wrong',
+                    feedbackText: isCorrectChoice
+                      ? CORE_FEEDBACK_MESSAGES.wonder_correct
+                      : CORE_FEEDBACK_MESSAGES.wonder_wrong,
+                    explanationText: isCorrectChoice ? current.reflectionNote : null,
+                    category: isCorrectChoice ? 'correct' : 'wrong',
                     autoplay: true,
                   })
                 }

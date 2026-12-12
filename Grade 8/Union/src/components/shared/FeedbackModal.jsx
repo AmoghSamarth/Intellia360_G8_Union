@@ -36,6 +36,11 @@ export function FeedbackModal({
         <h3 className="font-display font-900 text-2xl sm:text-3xl text-white mb-2 leading-tight">
           {popupState.title}
         </h3>
+        {isCorrect && popupState.feedbackMsg && popupState.feedbackMsg !== popupState.text && (
+          <p className="font-extrabold text-sm sm:text-base text-emerald-100 leading-snug max-w-sm mb-1.5">
+            {popupState.feedbackMsg}
+          </p>
+        )}
         <p className="font-extrabold text-sm sm:text-base text-slate-100 leading-relaxed max-w-sm mb-3">
           {popupState.text}
         </p>
