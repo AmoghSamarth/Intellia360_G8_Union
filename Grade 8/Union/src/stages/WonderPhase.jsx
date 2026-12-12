@@ -8,12 +8,14 @@ import { narrateFeedback, narrateHint, narrateQuestion, stopNarration } from '..
 export function WonderPhase({ muted, onNext }) {
   const [qIdx, setQIdx] = useState(0);
   const [guesses, setGuesses] = useState({});
+  const [showHint, setShowHint] = useState(false);
+
   const current = WONDER_QUESTIONS[qIdx];
   const chosenOption = guesses[current.id];
-
   const isCorrectChoice = chosenOption != null && chosenOption === current.correctIdx;
 
   useEffect(() => {
+    setShowHint(false);
     narrateQuestion(current.id, current.question, !muted);
     return () => stopNarration();
   }, [current.id, current.question, muted]);
@@ -32,82 +34,125 @@ export function WonderPhase({ muted, onNext }) {
     });
   };
 
+  const handleToggleHint = () => {
+    const next = !showHint;
+    setShowHint(next);
+    if (next && !muted) {
+      narrateHint(current.hint, true);
+    }
+  };
+
   return (
     <PhaseShell>
-      <div className="w-full max-w-3xl max-h-[92vh] glass-card flex flex-col items-center text-center fade-in-up z-20 my-auto overflow-y-auto cosmic-scroll">
-        {/* Glowing Phase Band */}
-        <div className="phase-band phase-band--wonder shrink-0" />
-
-        <div className="flex items-center gap-2 mb-1.5 shrink-0">
-          <span className="text-2xl sm:text-3xl">🔮</span>
-          <span className="text-purple-300 font-display font-800 text-xs sm:text-sm tracking-wider uppercase">
-            Phase 1: Wonder & Curiosity
-          </span>
-        </div>
-
-        <h2 className="text-main-heading text-purple-200 mb-3 max-w-2xl shrink-0">
-          Why Don&apos;t Lists Always Add Up?
-        </h2>
-
-        {/* 5 Curiosity Question Switcher */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-3 shrink-0">
-          {WONDER_QUESTIONS.map((item, idx) => {
-            const answered = guesses[item.id] === item.correctIdx;
-            const active = idx === qIdx;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setQIdx(idx)}
-                className={`px-3 py-1 rounded-full font-display font-900 text-xs sm:text-sm transition cursor-pointer border ${
-                  active
-                    ? 'bg-purple-500 text-white border-white shadow-[0_0_14px_rgba(192,132,252,0.75)] scale-105'
-                    : answered
-                      ? 'bg-emerald-950/70 text-emerald-300 border-emerald-400/50 hover:border-emerald-300'
-                      : 'bg-[#14082c]/80 text-slate-300 border-purple-400/30 hover:border-purple-300'
-                }`}
-              >
-                {answered ? '✓ ' : ''}Hook {idx + 1}: {item.badge}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Feature Curiosity Box */}
-        <div className="w-full bg-[#1e143c]/90 border border-purple-400/30 rounded-2xl p-4 sm:p-5 mb-3 flex flex-col items-center shadow-xl">
-          <div className="text-number text-amber-300 text-2xl sm:text-4xl mb-2">
-            {current.statHighlight}
+      <div className="w-full max-w-3xl glass-card items-center text-center fade-in-up z-20 my-auto gap-4 sm:gap-5">
+        <div className="w-full flex flex-col items-center">
+          <div className="phase-band phase-band--wonder" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EDE5FF] text-[#5F3BB0] font-body font-800 text-sm mb-2">
+            <span>🔮</span>
+            <span>Wonder &amp; Curiosity</span>
           </div>
-          <p className="text-body text-slate-100 max-w-2xl mb-2.5">
+          <h2 className="text-main-heading">Why Don&apos;t Lists Always Add Up?</h2>
+        </div>
+
+        {/* Compact Sequence Stepper (One Idea at a Time) */}
+        <div className="w-full flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl surface-panel">
+          <span className="text-supporting font-800 text-[#30264A]">
+            Mystery {qIdx + 1} of {WONDER_QUESTIONS.length} ·{' '}
+            <span className="text-[#7953C7]">{current.badge}</span>
+          </span>
+
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Wonder mysteries">
+            {WONDER_QUESTIONS.map((item, idx) => {
+              const solved = guesses[item.id] === item.correctIdx;
+              const active = idx === qIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setQIdx(idx)}
+                  aria-label={`Mystery ${idx + 1}: ${item.badge}`}
+                  className={`w-9 h-9 rounded-full font-display text-sm transition cursor-pointer border flex items-center justify-center ${
+                    active
+                      ? 'bg-[#7953C7] text-white border-[#5F3BB0] shadow-sm scale-105'
+                      : solved
+                        ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+                        : 'bg-white text-[#665B7D] border-[#DDD1FF] hover:border-[#7953C7]'
+                  }`}
+                >
+                  {solved && !active ? '✓' : idx + 1}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Single Focused Question Card */}
+        <div className="w-full bg-white border border-[#DDD1FF] rounded-2xl p-4 sm:p-6 flex flex-col items-center gap-4 shadow-soft">
+          {/* Highlighted Mathematical Clue */}
+          <div className="inline-flex items-center justify-center px-5 py-2 rounded-2xl surface-lavender">
+            <span className="text-number text-[#5F3BB0]">{current.statHighlight}</span>
+          </div>
+
+          <p className="text-body text-[17px] sm:text-[18px] text-[#30264A] max-w-2xl leading-relaxed">
             {current.question}
           </p>
-          <div className="mb-2.5">
+
+          {/* Compact Utility Row: Audio Replay + Progressive Hint Toggle */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             <QuestionReplayButton
               muted={muted}
+              label="Listen"
               onReplay={() => narrateQuestion(current.id, current.question, true)}
             />
+            <button
+              type="button"
+              onClick={handleToggleHint}
+              className={`min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13.5px] sm:text-[14px] font-800 border transition cursor-pointer ${
+                showHint
+                  ? 'bg-[#FFFBEB] border-[#F4C95D] text-[#30264A]'
+                  : 'bg-[#F7F4FF] hover:bg-[#EDE5FF] border-[#DDD1FF] text-[#665B7D] hover:text-[#30264A]'
+              }`}
+            >
+              <span>💡</span>
+              <span>{showHint ? 'Hide Clue' : 'Need a Clue?'}</span>
+            </button>
           </div>
 
-          {/* Interactive Intuition Prediction Chips */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full mt-1">
+          {/* Progressively Disclosed Hint */}
+          {showHint && (
+            <div className="w-full px-4 py-3 rounded-xl bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] text-[14.5px] sm:text-[15px] font-bold flex items-center justify-between gap-3 text-left fade-in-up">
+              <span>🤖 {current.hint}</span>
+              <QuestionReplayButton
+                muted={muted}
+                label=""
+                onReplay={() => narrateHint(current.hint, true)}
+              />
+            </div>
+          )}
+
+          {/* Answer Prediction Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full pt-1">
             {current.quickOptions.map((opt, idx) => {
               const isPicked = chosenOption === idx;
               const isRight = idx === current.correctIdx;
               let chipClass =
-                'bg-[#14082c]/90 border border-purple-400/30 text-slate-200 hover:border-amber-300';
+                'bg-[#F7F4FF] border border-[#DDD1FF] text-[#30264A] hover:border-[#7953C7] hover:bg-[#EDE5FF]';
               if (chosenOption != null) {
                 if (isCorrectChoice && isRight) {
-                  chipClass = 'bg-emerald-700/80 border-2 border-emerald-300 text-white';
+                  chipClass =
+                    'bg-[#ECFDF5] border-2 border-[#4CAF82] text-[#21734E] shadow-sm';
                 } else if (isPicked && !isRight) {
-                  chipClass = 'bg-rose-800/80 border-2 border-rose-300 text-white';
+                  chipClass = 'bg-[#FEF2F2] border-2 border-[#E87575] text-[#B53B3B]';
                 } else if (isCorrectChoice) {
-                  chipClass = 'bg-[#14082c]/50 border border-white/10 text-slate-400 opacity-60';
+                  chipClass = 'bg-[#F7F4FF] border border-[#DDD1FF] text-[#665B7D] opacity-65';
                 }
               }
               return (
                 <button
                   key={idx}
+                  type="button"
                   onClick={() => handleSelectPrediction(idx)}
-                  className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${chipClass}`}
+                  className={`min-h-[54px] px-4 py-3 rounded-xl text-[14.5px] sm:text-[15.5px] font-extrabold leading-snug transition cursor-pointer flex items-center justify-center text-center ${chipClass}`}
                 >
                   {opt}
                 </button>
@@ -115,15 +160,16 @@ export function WonderPhase({ muted, onNext }) {
             })}
           </div>
 
+          {/* Spoken-Matched Feedback Banner */}
           {chosenOption != null && (
             <div
-              className={`mt-3 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold fade-in-up flex items-center justify-between gap-2 w-full ${
+              className={`w-full px-4 py-3 rounded-xl text-[14.5px] sm:text-[15.5px] font-extrabold fade-in-up flex items-center justify-between gap-3 ${
                 isCorrectChoice
-                  ? 'bg-emerald-500/15 border border-emerald-400/50 text-emerald-200'
-                  : 'bg-rose-500/15 border border-rose-400/50 text-rose-200'
+                  ? 'bg-[#ECFDF5] border border-[#4CAF82] text-[#21734E]'
+                  : 'bg-[#FEF2F2] border border-[#E87575] text-[#B53B3B]'
               }`}
             >
-              <span className="text-left">
+              <span className="text-left leading-snug flex-1">
                 {isCorrectChoice
                   ? `✅ ${CORE_FEEDBACK_MESSAGES.wonder_correct} 💡 ${current.reflectionNote}`
                   : `⚠ ${CORE_FEEDBACK_MESSAGES.wonder_wrong}`}
@@ -146,31 +192,30 @@ export function WonderPhase({ muted, onNext }) {
           )}
         </div>
 
-        {/* Mascot Thinking Bubble */}
-        <div className="flex items-center gap-3 bg-[#14082c]/80 border border-purple-500/30 rounded-full px-4 sm:px-5 py-2 mb-4 max-w-2xl shrink-0">
-          <div className="w-8 h-8 rounded-full bg-purple-500/30 text-purple-200 flex items-center justify-center font-bold text-sm shrink-0">
-            🤖
+        {/* Clean Action Footer */}
+        <div className="w-full flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex items-center gap-2">
+            {qIdx > 0 && (
+              <button
+                type="button"
+                onClick={() => setQIdx((i) => i - 1)}
+                className="btn-secondary text-[15px] px-5"
+              >
+                ← Back
+              </button>
+            )}
+            {qIdx < WONDER_QUESTIONS.length - 1 && (
+              <button
+                type="button"
+                onClick={() => setQIdx((i) => i + 1)}
+                className="btn-secondary text-[15px] px-5"
+              >
+                Next Mystery ({qIdx + 2}/{WONDER_QUESTIONS.length}) →
+              </button>
+            )}
           </div>
-          <p className="text-slate-200 text-xs sm:text-sm font-bold text-left flex-1">
-            {current.hint}
-          </p>
-          <QuestionReplayButton
-            muted={muted}
-            label="Hint"
-            onReplay={() => narrateHint(current.hint, true)}
-          />
-        </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          {qIdx < WONDER_QUESTIONS.length - 1 && (
-            <button
-              onClick={() => setQIdx((i) => i + 1)}
-              className="btn-secondary text-sm sm:text-base py-2.5 px-6"
-            >
-              Next Hook ({qIdx + 2}/5)
-            </button>
-          )}
-          <button onClick={onNext} className="btn-gold flex items-center gap-2">
+          <button type="button" onClick={onNext} className="btn-gold ml-auto">
             <span>Explore the Story</span>
             <span>→</span>
           </button>

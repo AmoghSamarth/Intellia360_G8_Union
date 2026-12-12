@@ -2,7 +2,7 @@ import React from 'react';
 import { Volume2 } from 'lucide-react';
 
 /**
- * Compact, unobtrusive question replay button matching the cosmic pill aesthetic.
+ * Compact, unobtrusive audio replay button aligned with the light lavender pill design.
  */
 export function QuestionReplayButton({ onReplay, muted, label = 'Replay' }) {
   return (
@@ -11,10 +11,10 @@ export function QuestionReplayButton({ onReplay, muted, label = 'Replay' }) {
       disabled={muted}
       onClick={onReplay}
       title={muted ? 'Unmute audio in top bar to listen' : 'Replay question audio'}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-950/80 hover:bg-purple-800/90 border border-purple-400/40 text-purple-200 hover:text-white text-[11px] sm:text-xs font-display font-800 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+      className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-full bg-[#EDE5FF] hover:bg-[#DDD1FF] border border-[#7953C7]/35 text-[#30264A] text-[13.5px] sm:text-[14px] font-body font-800 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shrink-0 shadow-sm"
     >
-      <Volume2 className="w-3.5 h-3.5 text-amber-300" />
-      <span>{label}</span>
+      <Volume2 className="w-4 h-4 text-[#7953C7]" />
+      {label ? <span>{label}</span> : null}
     </button>
   );
 }

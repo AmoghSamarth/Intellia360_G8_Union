@@ -34,69 +34,73 @@ export function StoryPhase({ muted, onDone, onSlideChange }) {
 
   return (
     <PhaseShell>
-      <div className="w-full max-w-5xl max-h-[82vh] bg-[#160b36]/95 border-2 border-purple-400/40 rounded-3xl p-4 sm:p-7 shadow-2xl backdrop-blur-md grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center fade-in-up z-20 my-auto overflow-y-auto md:overflow-hidden cosmic-scroll">
-        {/* Left Column: 1:1 Generated Story Illustration */}
-        <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/20 h-60 sm:h-80 md:h-[420px] w-full bg-black/40 flex items-center justify-center shrink-0">
+      <div className="w-full max-w-5xl glass-card grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center fade-in-up z-20 my-auto">
+        {/* Left Column: Consistent 1:1 Story Illustration */}
+        <div className="relative rounded-2xl overflow-hidden shadow-soft border-2 border-[#DDD1FF] aspect-square max-h-[340px] sm:max-h-[400px] w-full bg-[#EDE5FF] flex items-center justify-center mx-auto">
           <img
             src={slide.image}
             alt={slide.title}
-            className="w-full h-full object-cover rounded-3xl hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
           />
         </div>
 
-        {/* Right Column: Narrative, Quote Pill & Mascot Bubble */}
-        <div className="flex flex-col items-start text-left justify-center gap-3.5 sm:gap-4 overflow-y-auto max-h-full py-1 cosmic-scroll pr-1">
-          <div className="w-20 h-1.5 rounded-full bg-orange-400 shadow-[0_0_14px_rgba(251,146,60,0.8)] shrink-0" />
+        {/* Right Column: Narrative, Key Rule Pill & Mascot */}
+        <div className="flex flex-col items-start text-left justify-center gap-3.5 sm:gap-4">
+          <div className="flex items-center gap-2.5">
+            <span className="w-14 h-1.5 rounded-full bg-[#EA7A35]" />
+            <span className="text-supporting text-[#B45309] font-800">
+              Story Chapter {slideIdx + 1} of {STORY_SLIDES.length}
+            </span>
+          </div>
 
-          <h2 className="font-display font-900 text-2xl sm:text-3xl md:text-4xl text-amber-400 leading-tight drop-shadow-md">
-            {slide.title}
-          </h2>
+          <h2 className="text-section-heading text-[#30264A]">{slide.title}</h2>
 
-          <p className="text-slate-100 text-base sm:text-lg md:text-xl leading-relaxed font-extrabold drop-shadow-sm">
+          <p className="text-body text-[16px] sm:text-[18px] text-[#30264A] leading-relaxed">
             {slide.body}
           </p>
 
-          {/* Pull-Quote Sparkle Pill */}
-          <div className="w-full bg-[#1e0e45] border-2 border-amber-400/60 rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 text-center text-amber-300 font-display font-900 text-sm sm:text-base md:text-lg flex items-center justify-center gap-2.5 shadow-lg">
-            <span className="shrink-0 text-lg sm:text-xl">✨</span>
+          {/* Key Idea Highlight Pill */}
+          <div className="w-full bg-[#FFFBEB] border border-[#F4C95D] rounded-2xl px-4 sm:px-5 py-3 text-center text-[#30264A] font-display text-[15px] sm:text-[17px] flex items-center justify-center gap-2 shadow-sm">
+            <span className="shrink-0">✨</span>
             <span className="leading-snug">&ldquo;{slide.quote}&rdquo;</span>
-            <span className="shrink-0 text-lg sm:text-xl">✨</span>
+            <span className="shrink-0">✨</span>
           </div>
 
           <MascotBubble avatar="🤖" text={slide.bubble} size="lg" />
         </div>
       </div>
 
-      {/* Bottom Navigation Row: Back, Dots, Next */}
-      <div className="w-full max-w-4xl flex items-center justify-between mt-3 z-20 shrink-0 px-2">
+      {/* Bottom Navigation Row */}
+      <div className="w-full max-w-5xl flex flex-wrap items-center justify-between gap-3 mt-4 z-20 px-1">
         <button
           onClick={goPrev}
           disabled={slideIdx === 0}
-          className="bg-[#1c0d3a]/90 hover:bg-[#2c1859] border-2 border-white/30 text-white font-display font-900 text-base sm:text-xl px-6 sm:px-9 py-2.5 sm:py-3.5 rounded-full cursor-pointer transition disabled:opacity-30 disabled:cursor-not-allowed shadow-xl hover:scale-105"
+          className="btn-secondary px-5 sm:px-7 disabled:opacity-40 disabled:cursor-not-allowed"
         >
           ← Back
         </button>
 
-        {/* Dots Indicator */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Slide Dots */}
+        <div className="flex items-center gap-0.5 sm:gap-1">
           {STORY_SLIDES.map((_, i) => (
             <button
               key={i}
               aria-label={`Go to slide ${i + 1}`}
               onClick={() => setSlideIdx(i)}
-              className={`rounded-full transition-all cursor-pointer ${
-                i === slideIdx
-                  ? 'w-4 h-4 bg-amber-400 shadow-[0_0_16px_rgba(250,204,21,0.9)]'
-                  : 'w-3 h-3 bg-white/30 hover:bg-white/60'
-              }`}
-            />
+              className="w-8 h-8 flex items-center justify-center rounded-full cursor-pointer hover:bg-[#EDE5FF]/70 transition"
+            >
+              <span
+                className={`block rounded-full transition-all ${
+                  i === slideIdx
+                    ? 'w-3.5 h-3.5 bg-[#7953C7] ring-4 ring-[#DDD1FF]'
+                    : 'w-2.5 h-2.5 bg-[#CBB9F8]'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
-        <button
-          onClick={goNext}
-          className="btn-gold text-base sm:text-xl px-7 sm:px-10 py-2.5 sm:py-3.5 font-900 flex items-center gap-2 shadow-[0_0_35px_rgba(250,204,21,0.85)] hover:scale-105"
-        >
+        <button onClick={goNext} className="btn-gold px-6 sm:px-8">
           <span>{slideIdx === STORY_SLIDES.length - 1 ? 'Enter Lab 🧪' : 'Next'}</span>
           <span>→</span>
         </button>

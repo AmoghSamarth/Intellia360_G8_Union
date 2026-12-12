@@ -54,13 +54,13 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
     };
 
     return (
-      <div className="flex flex-col items-center gap-3 bg-[#1e1342]/95 border-2 border-cyan-400/40 rounded-2xl p-4 shadow-xl flex-1 min-h-0 justify-between overflow-y-auto cosmic-scroll">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
-          <VennDiagram diagramData={{ mode: 'overlapping', ...cfg.venn }} width={280} height={155} />
+      <div className="flex flex-col items-center gap-4 bg-white border border-[#CBB9F8] rounded-2xl p-4 sm:p-5 shadow-soft justify-between">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-5 w-full">
+          <VennDiagram diagramData={{ mode: 'overlapping', ...cfg.venn }} width={300} height={165} />
 
-          <div className="flex flex-col items-center sm:items-start gap-2">
-            <span className="text-xs font-black text-cyan-300 uppercase">Select elements in A ∪ B:</span>
-            <div className="flex flex-wrap gap-2 justify-center sm:justify-start max-w-xs">
+          <div className="flex flex-col items-center md:items-start gap-2.5">
+            <span className="text-label text-[#0369A1]">Select elements in A ∪ B:</span>
+            <div className="flex flex-wrap gap-2 justify-center md:justify-start max-w-xs">
               {cfg.bank.map((letter) => {
                 const picked = selected3A.includes(letter);
                 return (
@@ -70,10 +70,10 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
                       setFeedback3A(null);
                       toggleItem(selected3A, setSelected3A, letter);
                     }}
-                    className={`w-10 h-10 rounded-xl font-display font-900 text-base cursor-pointer transition border-2 ${
+                    className={`w-11 h-11 rounded-xl font-display text-base cursor-pointer transition border-2 ${
                       picked
-                        ? 'bg-amber-400 text-slate-950 border-white shadow-md scale-105'
-                        : 'bg-[#14082c] text-white border-purple-400/40 hover:border-cyan-400'
+                        ? 'bg-[#F4C95D] text-[#30264A] border-[#D9A226] shadow-sm scale-105'
+                        : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF] hover:border-[#0EA5E9]'
                     }`}
                   >
                     {letter}
@@ -81,14 +81,14 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
                 );
               })}
             </div>
-            <div className="text-sm font-display font-900 text-amber-300 bg-[#14082c] px-4 py-1.5 rounded-xl border border-amber-400/30">
+            <div className="text-[15px] font-display text-[#5F3BB0] surface-lavender px-4 py-2 rounded-xl">
               Your A ∪ B = {formatRoster(selected3A)}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <button onClick={handleCheck3A} className="btn-gold text-sm px-7 py-2">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button onClick={handleCheck3A} className="btn-gold px-7 py-2">
             Check Answer ✨
           </button>
           <button
@@ -97,24 +97,24 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
               setShowHint3A(next);
               if (next && !muted) narrateHint(cfg.hint, true);
             }}
-            className="bg-purple-900/80 hover:bg-purple-800 border border-purple-400/50 text-purple-200 font-display font-900 text-xs sm:text-sm px-4 py-2 rounded-xl cursor-pointer"
+            className="min-h-[42px] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[#30264A] font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer"
           >
             💡 Hint
           </button>
         </div>
 
         {showHint3A && (
-          <div className="p-2.5 bg-amber-950/90 border border-amber-400/50 text-amber-200 rounded-xl text-xs font-bold w-full text-center flex items-center justify-between gap-2">
+          <div className="p-3 bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
             <span>💡 {cfg.hint}</span>
             <QuestionReplayButton muted={muted} label="" onReplay={() => narrateHint(cfg.hint, true)} />
           </div>
         )}
         {feedback3A && (
           <div
-            className={`p-3 rounded-xl text-xs sm:text-sm font-900 w-full text-center border fade-in-up flex items-center justify-between gap-2 ${
+            className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-800 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
               feedback3A.ok
-                ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/60'
-                : 'bg-rose-950/90 text-rose-300 border-rose-400/60'
+                ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+                : 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
             }`}
           >
             <span className="flex-1">{feedback3A.msg}</span>
@@ -164,22 +164,22 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
     };
 
     return (
-      <div className="flex flex-col items-center gap-3.5 bg-[#1e1342]/95 border-2 border-cyan-400/40 rounded-2xl p-4 shadow-xl flex-1 min-h-0 justify-between overflow-y-auto cosmic-scroll">
-        <div className="w-full bg-[#14082c]/90 border border-purple-400/35 rounded-2xl p-3.5 flex flex-col items-center gap-1.5 text-center">
-          <span className="px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-black uppercase">
+      <div className="flex flex-col items-center gap-4 bg-white border border-[#CBB9F8] rounded-2xl p-4 sm:p-5 shadow-soft justify-between">
+        <div className="w-full surface-panel p-4 flex flex-col items-center gap-2 text-center">
+          <span className="px-3.5 py-1 rounded-full bg-[#FFFBEB] border border-[#F4C95D] text-[#9A6B0A] text-[13.5px] font-900">
             Constraint: A and B are Disjoint (No Overlap)
           </span>
-          <div className="font-display font-900 text-base sm:text-xl text-white mt-1">
-            <span className="text-cyan-300">A = {formatRoster(cfg.setA)}</span>
-            <span className="mx-2 text-amber-300">∪</span>
-            <span className="text-purple-300">B = {formatRoster(selected3B, '{ ? }')}</span>
-            <span className="mx-2">=</span>
-            <span className="text-emerald-300">{formatRoster(cfg.unionAB)}</span>
+          <div className="font-display text-base sm:text-xl text-[#30264A] mt-1 flex flex-wrap justify-center gap-x-2 gap-y-1">
+            <span className="text-[#0369A1]">A = {formatRoster(cfg.setA)}</span>
+            <span className="text-[#B45309]">∪</span>
+            <span className="text-[#5F3BB0]">B = {formatRoster(selected3B, '{ ? }')}</span>
+            <span>=</span>
+            <span className="text-[#21734E]">{formatRoster(cfg.unionAB)}</span>
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-2">
-          <span className="text-xs font-black text-cyan-300 uppercase">
+        <div className="flex flex-col items-center gap-2.5">
+          <span className="text-label text-[#0369A1]">
             Select the exact elements of Set B:
           </span>
           <div className="flex flex-wrap justify-center gap-2.5">
@@ -192,10 +192,10 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
                     setFeedback3B(null);
                     toggleItem(selected3B, setSelected3B, num);
                   }}
-                  className={`w-12 h-11 rounded-xl font-display font-900 text-lg cursor-pointer transition border-2 ${
+                  className={`w-12 h-12 rounded-xl font-display text-lg cursor-pointer transition border-2 ${
                     picked
-                      ? 'bg-purple-500 text-white border-white shadow-md scale-105'
-                      : 'bg-[#14082c] text-white border-purple-400/40 hover:border-cyan-400'
+                      ? 'bg-[#7953C7] text-white border-[#5F3BB0] shadow-sm scale-105'
+                      : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF] hover:border-[#0EA5E9]'
                   }`}
                 >
                   {num}
@@ -205,8 +205,8 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <button onClick={handleCheck3B} className="btn-gold text-sm px-7 py-2">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button onClick={handleCheck3B} className="btn-gold px-7 py-2">
             Check Answer ✨
           </button>
           <button
@@ -215,24 +215,24 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
               setShowHint3B(next);
               if (next && !muted) narrateHint(cfg.hint, true);
             }}
-            className="bg-purple-900/80 hover:bg-purple-800 border border-purple-400/50 text-purple-200 font-display font-900 text-xs sm:text-sm px-4 py-2 rounded-xl cursor-pointer"
+            className="min-h-[42px] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[#30264A] font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer"
           >
             💡 Hint
           </button>
         </div>
 
         {showHint3B && (
-          <div className="p-2.5 bg-amber-950/90 border border-amber-400/50 text-amber-200 rounded-xl text-xs font-bold w-full text-center flex items-center justify-between gap-2">
+          <div className="p-3 bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
             <span>💡 {cfg.hint}</span>
             <QuestionReplayButton muted={muted} label="" onReplay={() => narrateHint(cfg.hint, true)} />
           </div>
         )}
         {feedback3B && (
           <div
-            className={`p-3 rounded-xl text-xs sm:text-sm font-900 w-full text-center border fade-in-up flex items-center justify-between gap-2 ${
+            className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-800 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
               feedback3B.ok
-                ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/60'
-                : 'bg-rose-950/90 text-rose-300 border-rose-400/60'
+                ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+                : 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
             }`}
           >
             <span className="flex-1">{feedback3B.msg}</span>
@@ -292,29 +292,29 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
   };
 
   return (
-    <div className="flex flex-col items-center gap-2.5 bg-[#1e1342]/95 border-2 border-cyan-400/40 rounded-2xl p-3.5 sm:p-4 shadow-xl flex-1 min-h-0 justify-between overflow-y-auto cosmic-scroll">
+    <div className="flex flex-col items-center gap-3.5 bg-white border border-[#CBB9F8] rounded-2xl p-4 sm:p-5 shadow-soft justify-between">
       {/* Group Rosters & Room Meter */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full text-center text-xs sm:text-sm font-extrabold">
-        <div className="bg-[#14082c] border border-cyan-400/35 rounded-xl p-2">
-          <span className="text-cyan-300 block text-[11px]">Group A</span>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full text-center text-[14px] font-extrabold text-[#30264A]">
+        <div className="bg-[#F0F9FF] border border-[#0EA5E9]/45 rounded-xl p-2.5">
+          <span className="text-[#0369A1] block text-[13px] mb-0.5">Group A</span>
           {formatRoster(cfg.groupA)}
         </div>
-        <div className="bg-[#14082c] border border-purple-400/35 rounded-xl p-2">
-          <span className="text-purple-300 block text-[11px]">Group B</span>
+        <div className="bg-[#F5F1FF] border border-[#7953C7]/40 rounded-xl p-2.5">
+          <span className="text-[#5F3BB0] block text-[13px] mb-0.5">Group B</span>
           {formatRoster(cfg.groupB)}
         </div>
-        <div className="bg-[#14082c] border border-amber-400/35 rounded-xl p-2">
-          <span className="text-amber-300 block text-[11px]">Room Capacity</span>
+        <div className="bg-[#FFFBEB] border border-[#F4C95D] rounded-xl p-2.5">
+          <span className="text-[#9A6B0A] block text-[13px] mb-0.5">Room Capacity</span>
           Max {cfg.roomCapacity} seats ({roster3C.length}/{cfg.roomCapacity} selected)
         </div>
       </div>
 
       {/* Step 1: Select Roster */}
-      <div className="flex flex-col items-center gap-1.5">
-        <span className="text-[11px] font-black text-cyan-300 uppercase">
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-label text-[#0369A1]">
           Step 1: Select unique students in A ∪ B
         </span>
-        <div className="flex flex-wrap justify-center gap-1.5">
+        <div className="flex flex-wrap justify-center gap-2">
           {cfg.allCandidates.map((name) => {
             const picked = roster3C.includes(name);
             return (
@@ -324,10 +324,10 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
                   setFeedback3C(null);
                   toggleItem(roster3C, setRoster3C, name);
                 }}
-                className={`px-3 py-1 rounded-full font-display font-900 text-xs sm:text-sm cursor-pointer transition border ${
+                className={`min-h-[40px] px-3.5 py-1.5 rounded-full font-display text-[14.5px] cursor-pointer transition border ${
                   picked
-                    ? 'bg-emerald-500 text-slate-950 border-white shadow-sm'
-                    : 'bg-[#14082c] text-slate-200 border-purple-400/40 hover:border-cyan-400'
+                    ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+                    : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF] hover:border-[#0EA5E9]'
                 }`}
               >
                 {picked ? '✓ ' : ''}
@@ -350,7 +350,7 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
             setFeedback3C(null);
             setCount3C(e.target.value);
           }}
-          className="bg-[#14082c] border-2 border-cyan-400/60 rounded-xl px-3 py-1.5 text-white font-display font-900 text-sm text-center outline-none focus:border-amber-400 w-36"
+          className="min-h-[42px] bg-[#F7F4FF] border-2 border-[#0EA5E9]/60 focus:border-[#7953C7] rounded-xl px-3.5 py-1.5 text-[#30264A] font-display text-[15px] text-center outline-none w-36"
         />
 
         <button
@@ -358,10 +358,10 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
             setFeedback3C(null);
             setDecision3C('fits');
           }}
-          className={`px-3.5 py-1.5 rounded-xl font-display font-900 text-xs sm:text-sm cursor-pointer border ${
+          className={`min-h-[42px] px-4 py-1.5 rounded-xl font-display text-[14.5px] cursor-pointer border ${
             decision3C === 'fits'
-              ? 'bg-emerald-600 text-white border-emerald-300'
-              : 'bg-[#14082c] text-slate-200 border-white/25'
+              ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+              : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF]'
           }`}
         >
           Fits (≤ 7)
@@ -372,18 +372,18 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
             setFeedback3C(null);
             setDecision3C('over');
           }}
-          className={`px-3.5 py-1.5 rounded-xl font-display font-900 text-xs sm:text-sm cursor-pointer border ${
+          className={`min-h-[42px] px-4 py-1.5 rounded-xl font-display text-[14.5px] cursor-pointer border ${
             decision3C === 'over'
-              ? 'bg-rose-600 text-white border-rose-300'
-              : 'bg-[#14082c] text-slate-200 border-white/25'
+              ? 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
+              : 'bg-[#F7F4FF] text-[#30264A] border-[#DDD1FF]'
           }`}
         >
           Too Many (&gt; 7)
         </button>
       </div>
 
-      <div className="flex items-center gap-3 shrink-0">
-        <button onClick={handleVerify3C} className="btn-gold text-xs sm:text-sm px-6 py-2">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <button onClick={handleVerify3C} className="btn-gold px-6 py-2">
           Verify Plan ✨
         </button>
         <button
@@ -392,24 +392,24 @@ export function Station3Challenge({ actIdx, muted, onCompleteActivity }) {
             setShowHint3C(next);
             if (next && !muted) narrateHint(cfg.hint, true);
           }}
-          className="bg-purple-900/80 hover:bg-purple-800 border border-purple-400/50 text-purple-200 font-display font-900 text-xs px-3.5 py-2 rounded-xl cursor-pointer"
+          className="min-h-[42px] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#F4C95D] text-[#30264A] font-display text-[14.5px] px-4 py-2 rounded-xl cursor-pointer"
         >
           💡 Hint
         </button>
       </div>
 
       {showHint3C && (
-        <div className="p-2 bg-amber-950/90 border border-amber-400/50 text-amber-200 rounded-xl text-xs font-bold w-full text-center flex items-center justify-between gap-2">
+        <div className="p-3 bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] rounded-xl text-[14.5px] font-bold w-full text-left flex items-center justify-between gap-2">
           <span>💡 {cfg.hint}</span>
           <QuestionReplayButton muted={muted} label="" onReplay={() => narrateHint(cfg.hint, true)} />
         </div>
       )}
       {feedback3C && (
         <div
-          className={`p-2.5 rounded-xl text-xs sm:text-sm font-900 w-full text-center border fade-in-up flex items-center justify-between gap-2 ${
+          className={`p-3.5 rounded-xl text-[14.5px] sm:text-[15.5px] font-800 w-full text-left border fade-in-up flex items-center justify-between gap-2 ${
             feedback3C.ok
-              ? 'bg-emerald-950/90 text-emerald-300 border-emerald-400/60'
-              : 'bg-rose-950/90 text-rose-300 border-rose-400/60'
+              ? 'bg-[#ECFDF5] text-[#21734E] border-[#4CAF82]'
+              : 'bg-[#FEF2F2] text-[#B53B3B] border-[#E87575]'
           }`}
         >
           <span className="flex-1">{feedback3C.msg}</span>

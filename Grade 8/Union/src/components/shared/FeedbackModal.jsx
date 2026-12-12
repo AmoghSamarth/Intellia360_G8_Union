@@ -22,39 +22,55 @@ export function FeedbackModal({
   const hasMoreHints = hintLevel < hints.length;
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4 fade-in-up">
+    <div className="fixed inset-0 bg-[#30264A]/55 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto fade-in-up">
       <div
-        className={`w-88 max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col items-center text-center border-4 border-white/20 scale-105 transition-all duration-300 ${
+        className={`w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col items-center text-center border-2 transition-all duration-200 my-auto bg-white ${
           isCorrect
-            ? 'bg-gradient-to-b from-emerald-500 via-green-600 to-emerald-700 text-white shadow-[0_0_50px_rgba(52,211,153,0.7)]'
-            : 'bg-gradient-to-b from-rose-500 via-red-600 to-rose-700 text-white shadow-[0_0_50px_rgba(244,63,94,0.7)]'
+            ? 'border-[#4CAF82] shadow-[0_20px_50px_rgba(76,175,130,0.28)]'
+            : 'border-[#E87575] shadow-[0_20px_50px_rgba(232,117,117,0.28)]'
         }`}
       >
-        <span className="text-6xl sm:text-7xl mb-2.5 drop-shadow-lg animate-bounce">
-          {isCorrect ? '🎉' : '🥺'}
-        </span>
-        <h3 className="font-display font-900 text-2xl sm:text-3xl text-white mb-2 leading-tight">
+        <div
+          className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-4xl sm:text-5xl mb-3 border-2 ${
+            isCorrect
+              ? 'bg-[#ECFDF5] border-[#4CAF82]/50'
+              : 'bg-[#FEF2F2] border-[#E87575]/50'
+          }`}
+        >
+          {isCorrect ? '🎉' : '🤔'}
+        </div>
+
+        <h3
+          className={`font-display text-2xl sm:text-[28px] mb-2 leading-tight ${
+            isCorrect ? 'text-[#21734E]' : 'text-[#B53B3B]'
+          }`}
+        >
           {popupState.title}
         </h3>
+
         {isCorrect && popupState.feedbackMsg && popupState.feedbackMsg !== popupState.text && (
-          <p className="font-extrabold text-sm sm:text-base text-emerald-100 leading-snug max-w-sm mb-1.5">
+          <p className="font-800 text-[15px] sm:text-base text-[#21734E] leading-snug max-w-sm mb-1.5">
             {popupState.feedbackMsg}
           </p>
         )}
-        <p className="font-extrabold text-sm sm:text-base text-slate-100 leading-relaxed max-w-sm mb-3">
+
+        <p className="font-bold text-[15px] sm:text-[17px] text-[#30264A] leading-relaxed max-w-sm mb-4">
           {popupState.text}
         </p>
 
         {!isCorrect && activeHintText && (
-          <div className="w-full mb-3 px-3 py-2 rounded-xl bg-black/30 border border-amber-200/40 text-amber-100 text-xs sm:text-sm font-bold text-left">
-            💡 Hint {hintLevel}/{hints.length}: {activeHintText}
+          <div className="w-full mb-4 px-4 py-3 rounded-2xl bg-[#FFFBEB] border border-[#F4C95D] text-[#30264A] text-[14px] sm:text-[15px] font-bold text-left leading-relaxed">
+            <span className="font-900 text-[#9A6B0A]">
+              💡 Hint {hintLevel}/{hints.length}:
+            </span>{' '}
+            {activeHintText}
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mt-1 w-full">
           {!muted && audioState.playing && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/25 text-[11px] font-bold text-amber-200 animate-pulse">
-              <Volume2 className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EDE5FF] text-[13px] font-800 text-[#5F3BB0] animate-pulse">
+              <Volume2 className="w-4 h-4" />
               <span>Playing...</span>
             </span>
           )}
@@ -64,9 +80,9 @@ export function FeedbackModal({
               type="button"
               disabled={muted}
               onClick={onReplay}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-black/30 hover:bg-black/45 border border-white/25 text-xs font-display font-800 text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="btn-secondary px-4 py-2 text-[14px] sm:text-[15px]"
             >
-              <Volume2 className="w-3.5 h-3.5 text-amber-300" />
+              <Volume2 className="w-4 h-4 text-[#7953C7]" />
               <span>Replay</span>
             </button>
           )}
@@ -75,7 +91,7 @@ export function FeedbackModal({
             <button
               type="button"
               onClick={onUnlockOrReplayHint}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-amber-400/25 hover:bg-amber-400/40 border border-amber-200/50 text-xs font-display font-800 text-amber-100 cursor-pointer transition"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#E7B33D] text-[14px] sm:text-[15px] font-display text-[#30264A] cursor-pointer transition"
             >
               <span>
                 {hintLevel === 0
@@ -91,7 +107,7 @@ export function FeedbackModal({
             <button
               type="button"
               onClick={onContinue}
-              className="px-4 py-1.5 rounded-full bg-white text-slate-950 hover:bg-amber-200 text-xs sm:text-sm font-display font-900 shadow-md cursor-pointer transition"
+              className="btn-gold px-6 py-2 text-[15px] sm:text-base"
             >
               Continue →
             </button>
